@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Créditos Omarini" />
@@ -122,7 +123,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span id="sync-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="sync-dot" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
           </button>
           <button type="button" onclick="logout()" title="Cerrar sesión"
             class="p-2 rounded-xl text-slate-600 hover:bg-red-50 hover:text-red-600 transition">
@@ -146,96 +147,96 @@
 
       <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
       <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-200 z-30">
-        <div class="grid grid-cols-5 h-16">
-          <button type="button" data-tab="indicadores" onclick="switchTab('indicadores')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            <span>Indicadores</span>
-          </button>
-          <button type="button" data-tab="creditos" onclick="switchTab('creditos')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-            </svg>
-            <span>Créditos</span>
-          </button>
-          <button type="button" data-tab="clientes" onclick="switchTab('clientes')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span>Clientes</span>
-          </button>
-          <button type="button" data-tab="pagos" onclick="switchTab('pagos')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>Pagos</span>
-          </button>
-          <button type="button" data-tab="banco" onclick="switchTab('banco')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
-            </svg>
-            <span>Banco</span>
-          </button>
-        </div>
-      </nav>
-    </div>
-  </div>
-
-  <!-- MODAL GENÉRICO -->
-  <div id="modal-container" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div id="modal-panel" class="w-full max-w-[480px] bg-white rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl animate-in"></div>
-  </div>
-
-  <!-- TOAST / NOTIFICACIÓN -->
-  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg max-w-[90vw] text-center"></div>
-
-  <script>
-    /*************************************************************************
-     * 1. CONFIGURACIÓN Y CÓDIGO DE GOOGLE APPS SCRIPT (Code.gs)
-     *************************************************************************/
-    const SPREADSHEET_ID = '1Aukt2i73YwX7hF2_J6u9EeGKtEkInRV-s_yj5sP7QfM';
-    const STORAGE_KEY = 'creditos_omarini_db_v1';
-    const SESSION_KEY = 'creditos_omarini_user_v1';
-    const SCRIPT_URL_KEY = 'creditos_omarini_script_url_v1';
-
-    const APPS_SCRIPT_CODE = `// Créditos Omarini - Backend Google Apps Script (API REST)
+    const APPS_SCRIPT_CODE = `// Créditos Omarini - Backend Google Apps Script (API REST Completa)
 const SPREADSHEET_ID = '${SPREADSHEET_ID}';
 
 function doGet(e) {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'all';
-  if (action === 'all') {
-    const sheets = ['1_Prestamo_Banco','2_Indicadores','3_Clientes','4_Creditos','5_Pagos','6_Usuarios'];
-    const result = {};
-    sheets.forEach(name => {
-      const sh = ss.getSheetByName(name);
-      result[name] = sh ? sheetToJson(sh) : [];
-    });
-    return jsonResponse({ ok: true, data: result });
+  try {
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';
+    if (action === 'getAll' || action === 'all') {
+      const sheets = ['1_Prestamo_Banco','2_Indicadores','3_Clientes','4_Creditos','5_Pagos','6_Usuarios'];
+      const result = {};
+      sheets.forEach(name => {
+        const sh = ss.getSheetByName(name);
+        result[name] = sh ? sheetToJson(sh) : [];
+      });
+      return jsonResponse({ ok: true, data: result });
+    }
+    const sh = ss.getSheetByName(action);
+    return jsonResponse({ ok: !!sh, data: sh ? sheetToJson(sh) : [] });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.message });
   }
-  const sh = ss.getSheetByName(action);
-  return jsonResponse({ ok: !!sh, data: sh ? sheetToJson(sh) : [] });
 }
 
 function doPost(e) {
   try {
     const body = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const action = body.action;
+
+    if (action === 'saveAll' && body.data) {
+      Object.keys(body.data).forEach(sheetName => {
+        const sh = ss.getSheetByName(sheetName);
+        if (!sh) return;
+        const rows = body.data[sheetName];
+        if (!Array.isArray(rows)) return;
+        const lastCol = Math.max(1, sh.getLastColumn());
+        const headers = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+        if (sh.getLastRow() > 1) {
+          sh.getRange(2, 1, sh.getLastRow() - 1, lastCol).clearContent();
+        }
+        if (rows.length > 0) {
+          const values = rows.map(obj => headers.map(h => obj[h] !== undefined ? obj[h] : ''));
+          sh.getRange(2, 1, values.length, headers.length).setValues(values);
+        }
+      });
+      return jsonResponse({ ok: true, action: 'saveAll' });
+    }
+
     const sheet = ss.getSheetByName(body.sheet);
     if (!sheet) return jsonResponse({ ok: false, error: 'Pestaña no encontrada: ' + body.sheet });
+    const headers = sheet.getRange(1, 1, 1, Math.max(1, sheet.getLastColumn())).getValues()[0];
+    const idField = headers[0];
 
-    if (body.action === 'append') {
-      // Para 4_Creditos usa las columnas:
-      // ID_Credito, ID_Cliente, Fecha_De_Prestamo, Valor_Prestamo, Porcentaje_Interes,
-      // Total_Cuotas_Meses, Total_Intereses, Interes_Recuperado, Total_A_Pagar, Valor_Cuota,
-      // Total_Abonado, Fecha_ult_Abono, Saldo_Pendiente, Fecha_Proxima_Cuota, Estado
-      const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-      const row = headers.map(h => body.row[h] !== undefined ? body.row[h] : '');
+    if (action === 'add' || action === 'append') {
+      const obj = body.data || body.row || {};
+      const row = headers.map(h => obj[h] !== undefined ? obj[h] : '');
       sheet.appendRow(row);
-      return jsonResponse({ ok: true });
+      return jsonResponse({ ok: true, action: 'add' });
     }
-    return jsonResponse({ ok: false, error: 'Acción no soportada' });
+
+    if (action === 'update') {
+      const obj = body.data || {};
+      const targetId = String(body.id || obj[idField] || '');
+      const values = sheet.getDataRange().getValues();
+      for (let i = 1; i < values.length; i++) {
+        if (String(values[i][0]) === targetId) {
+          const updatedRow = headers.map((h, idx) => obj[h] !== undefined ? obj[h] : values[i][idx]);
+          sheet.getRange(i + 1, 1, 1, headers.length).setValues([updatedRow]);
+          return jsonResponse({ ok: true, action: 'update' });
+        }
+      }
+      // Si no existía, lo agregamos
+      const row = headers.map(h => obj[h] !== undefined ? obj[h] : '');
+      sheet.appendRow(row);
+      return jsonResponse({ ok: true, action: 'add_fallback' });
+    }
+
+    if (action === 'delete') {
+      const targetId = String(body.id || '');
+      const values = sheet.getDataRange().getValues();
+      for (let i = values.length - 1; i >= 1; i--) {
+        if (String(values[i][0]) === targetId) {
+          sheet.deleteRow(i + 1);
+          return jsonResponse({ ok: true, action: 'delete' });
+        }
+      }
+      return jsonResponse({ ok: true, message: 'ID no encontrado para eliminar' });
+    }
+
+    return jsonResponse({ ok: false, error: 'Acción no soportada: ' + action });
   } catch (err) {
     return jsonResponse({ ok: false, error: err.message });
   }
@@ -245,7 +246,7 @@ function sheetToJson(sheet) {
   const values = sheet.getDataRange().getValues();
   if (values.length < 2) return [];
   const headers = values[0];
-  return values.slice(1).map(row => {
+  return values.slice(1).filter(r => r.some(cell => cell !== '')).map(row => {
     const obj = {};
     headers.forEach((h, i) => obj[h] = row[i]);
     return obj;
@@ -535,6 +536,193 @@ function jsonResponse(obj) {
     let currentTab = 'indicadores';
     let clientSearchQuery = '';
     let tempClientPhoto = '';
+    let isSyncing = false;
+    let pendingDeleteAction = null;
+
+    function getApiUrl() {
+      return (localStorage.getItem(SCRIPT_URL_KEY) || '').trim();
+    }
+
+    function setSyncState(state) {
+      const dot = document.getElementById('sync-dot');
+      if (!dot) return;
+      const base = 'absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full border-2 border-white ';
+      if (state === 'syncing') {
+        dot.className = base + 'bg-blue-500 animate-pulse';
+      } else if (state === 'synced') {
+        dot.className = base + 'bg-emerald-500';
+      } else if (state === 'error') {
+        dot.className = base + 'bg-red-500';
+      } else {
+        dot.className = base + 'bg-amber-400';
+      }
+    }
+
+    function updateSyncDot() {
+      if (isSyncing) {
+        setSyncState('syncing');
+      } else {
+        setSyncState(getApiUrl() ? 'synced' : 'local');
+      }
+    }
+
+    async function syncFromSheets(silent = false) {
+      const apiUrl = getApiUrl();
+      if (!apiUrl) {
+        updateSyncDot();
+        if (!silent) showToast('Configura primero la URL /exec en el engranaje');
+        return;
+      }
+      isSyncing = true;
+      setSyncState('syncing');
+      try {
+        const res = await fetch(apiUrl + '?action=getAll');
+        const json = await res.json();
+        if (!json || !json.ok || !json.data) {
+          throw new Error((json && json.error) || 'Respuesta inválida de Google Sheets');
+        }
+        const d = json.data;
+
+        if (Array.isArray(d['6_Usuarios']) && d['6_Usuarios'].length > 0) {
+          db.usuarios = d['6_Usuarios'].map(u => ({
+            id: String(u.ID_Usuario || u.id || ''),
+            usuario: String(u.Usuario || u.usuario || ''),
+            pass: String(u.Contrasena_Hash || u.Contrasena || u.pass || ''),
+            nombre: String(u.Nombre_Completo || u.nombre || u.Usuario || ''),
+            rol: String(u.Rol || u.rol || 'Socio')
+          })).filter(u => u.usuario);
+        }
+
+        if (Array.isArray(d['1_Prestamo_Banco']) && d['1_Prestamo_Banco'].length > 0) {
+          const b = d['1_Prestamo_Banco'][0];
+          db.banco = {
+            entidad: String(b.Entidad_Bancaria || 'Banco Principal'),
+            capitalInicial: Number(b.Capital_Inicial) || 0,
+            tasaMensual: Number(b['Tasa_Interes_Mensual_%'] ?? b.Tasa_Interes_Mensual ?? 0) || 0,
+            plazoMeses: Number(b.Plazo_Meses) || 0,
+            valorCuota: Number(b.Valor_Cuota_Banco) || 0,
+            fechaInicio: b.Fecha_Inicio ? String(b.Fecha_Inicio).slice(0, 10) : '',
+            abonosCapital: Number(b.Total_Abonado_Capital) || 0,
+            interesesPagados: Number(b.Total_Intereses_Pagados) || 0
+          };
+        }
+
+        if (Array.isArray(d['3_Clientes']) && d['3_Clientes'].length > 0) {
+          db.clientes = d['3_Clientes'].map(cl => ({
+            id: String(cl.ID_Cliente || ''),
+            nombre: String(cl.Nombre_Completo || ''),
+            cedula: String(cl.Cedula || ''),
+            telefono: String(cl.Telefono || ''),
+            direccion: String(cl.Direccion || ''),
+            foto: cl.Foto_Cliente_URL || 'https://placehold.co/300x300/E3F2FD/1976D2?text=CL',
+            estado: String(cl.Estado_Cliente || 'Activo')
+          })).filter(cl => cl.id);
+        }
+
+        if (Array.isArray(d['4_Creditos']) && d['4_Creditos'].length > 0) {
+          db.creditos = d['4_Creditos'].map(c => {
+            const valorPrestamo = Number(c.Valor_Prestamo) || 0;
+            const totalIntereses = Number(c.Total_Intereses) || 0;
+            const totalAPagar = Number(c.Total_A_Pagar) || (valorPrestamo + totalIntereses);
+            const totalAbonado = Number(c.Total_Abonado) || 0;
+            const totalCuotasMeses = Math.max(1, Number(c.Total_Cuotas_Meses) || 1);
+            return {
+              id: String(c.ID_Credito || ''),
+              clienteId: String(c.ID_Cliente || ''),
+              fechaPrestamo: c.Fecha_De_Prestamo ? String(c.Fecha_De_Prestamo).slice(0, 10) : '',
+              valorPrestamo,
+              porcentajeInteres: c.Porcentaje_Interes !== undefined ? Number(c.Porcentaje_Interes) : 0,
+              totalCuotasMeses,
+              totalIntereses,
+              interesRecuperado: Number(c.Interes_Recuperado) || 0,
+              totalAPagar,
+              totalAbonado,
+              fechaUltAbono: c.Fecha_ult_Abono ? String(c.Fecha_ult_Abono) : '',
+              saldoPendiente: c.Saldo_Pendiente !== undefined ? Number(c.Saldo_Pendiente) : Math.max(0, totalAPagar - totalAbonado),
+              fechaProximaCuota: c.Fecha_Proxima_Cuota ? String(c.Fecha_Proxima_Cuota).slice(0, 10) : '',
+              valorCuotaSugerida: Number(c.Valor_Cuota) || Math.round(totalAPagar / totalCuotasMeses),
+              estado: String(c.Estado || 'Activo')
+            };
+          }).filter(c => c.id);
+        }
+
+        if (Array.isArray(d['5_Pagos']) && d['5_Pagos'].length > 0) {
+          db.pagos = d['5_Pagos'].map(p => ({
+            id: String(p.ID_Pago || ''),
+            fecha: p.Fecha_De_Pago ? String(p.Fecha_De_Pago).slice(0, 10) : '',
+            creditoId: String(p.ID_Credito || ''),
+            monto: Number(p.Monto_Abonado) || 0,
+            metodo: String(p.Metodo_De_Pago || 'Efectivo'),
+            registradoPor: String(p.Registrado_Por || 'Sistema'),
+            nota: String(p.Comprobante_Nota || '')
+          })).filter(p => p.id);
+        }
+
+        saveDB();
+        isSyncing = false;
+        setSyncState('synced');
+        if (currentUser) switchTab(currentTab);
+        if (!silent) showToast('Datos sincronizados con Google Sheets');
+      } catch (err) {
+        isSyncing = false;
+        setSyncState('error');
+        if (!silent) showToast('Error al sincronizar: ' + err.message);
+      }
+    }
+
+    async function postToSheets(payload) {
+      const apiUrl = getApiUrl();
+      if (!apiUrl) return;
+      isSyncing = true;
+      setSyncState('syncing');
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        isSyncing = false;
+        if (json && json.ok) {
+          setSyncState('synced');
+        } else {
+          setSyncState('error');
+          showToast('Aviso Sheets: ' + ((json && json.error) || 'No se pudo sincronizar'));
+        }
+      } catch (err) {
+        isSyncing = false;
+        setSyncState('error');
+        showToast('Error de red al guardar en Sheets');
+      }
+    }
+
+    function openConfirmDeleteModal(title, detail, onConfirm) {
+      pendingDeleteAction = onConfirm;
+      openModal(`
+        <div class="p-6 space-y-4 text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-800">${title}</h3>
+            <p class="text-sm text-slate-500 mt-1">¿Estás seguro de eliminar este registro? <span class="font-semibold text-slate-700">${detail}</span>. Esta acción no se puede deshacer.</p>
+          </div>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
+            <button type="button" onclick="executePendingDelete()" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition">Sí, eliminar</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executePendingDelete() {
+      const fn = pendingDeleteAction;
+      pendingDeleteAction = null;
+      closeModal();
+      if (typeof fn === 'function') fn();
+    }
 
     function loadDB() {
       try {
@@ -660,6 +848,7 @@ function jsonResponse(obj) {
       document.getElementById('current-user-label').textContent = currentUser.nombre;
       updateSyncDot();
       switchTab(currentTab);
+      if (getApiUrl()) syncFromSheets(true);
     }
 
     /*************************************************************************
@@ -849,7 +1038,7 @@ function jsonResponse(obj) {
                 </div>
               </div>
               <div class="flex items-center justify-end gap-1 mt-2.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="deleteCredito('${c.id}')" title="Eliminar" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition">
+                <button type="button" onclick="confirmDeleteCredito('${c.id}')" title="Eliminar" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
                 <button type="button" onclick="openCreditoForm('${c.id}')" title="Editar" class="p-2 rounded-lg text-slate-400 hover:text-[#1976D2] hover:bg-blue-50 transition">
@@ -1028,11 +1217,33 @@ function jsonResponse(obj) {
           c.valorCuotaSugerida = valorCuotaSugerida;
           c.saldoPendiente = Math.max(0, totalAPagar - c.totalAbonado);
           c.estado = c.saldoPendiente <= 0 ? 'Pagado' : 'Activo';
+          postToSheets({
+            action: 'update',
+            sheet: '4_Creditos',
+            id: c.id,
+            data: {
+              ID_Credito: c.id,
+              ID_Cliente: c.clienteId,
+              Fecha_De_Prestamo: c.fechaPrestamo,
+              Valor_Prestamo: c.valorPrestamo,
+              Porcentaje_Interes: c.porcentajeInteres,
+              Total_Cuotas_Meses: c.totalCuotasMeses,
+              Total_Intereses: c.totalIntereses,
+              Interes_Recuperado: c.interesRecuperado,
+              Total_A_Pagar: c.totalAPagar,
+              Valor_Cuota: c.valorCuotaSugerida,
+              Total_Abonado: c.totalAbonado,
+              Fecha_ult_Abono: c.fechaUltAbono,
+              Saldo_Pendiente: c.saldoPendiente,
+              Fecha_Proxima_Cuota: c.fechaProximaCuota,
+              Estado: c.estado
+            }
+          });
         }
         showToast('Crédito actualizado');
       } else {
         const newId = 'CR-' + Date.now().toString().slice(-4);
-        db.creditos.unshift({
+        const newCr = {
           id: newId,
           clienteId,
           fechaPrestamo,
@@ -1048,6 +1259,28 @@ function jsonResponse(obj) {
           fechaProximaCuota,
           valorCuotaSugerida,
           estado: 'Activo'
+        };
+        db.creditos.unshift(newCr);
+        postToSheets({
+          action: 'add',
+          sheet: '4_Creditos',
+          data: {
+            ID_Credito: newCr.id,
+            ID_Cliente: newCr.clienteId,
+            Fecha_De_Prestamo: newCr.fechaPrestamo,
+            Valor_Prestamo: newCr.valorPrestamo,
+            Porcentaje_Interes: newCr.porcentajeInteres,
+            Total_Cuotas_Meses: newCr.totalCuotasMeses,
+            Total_Intereses: newCr.totalIntereses,
+            Interes_Recuperado: 0,
+            Total_A_Pagar: newCr.totalAPagar,
+            Valor_Cuota: newCr.valorCuotaSugerida,
+            Total_Abonado: 0,
+            Fecha_ult_Abono: '',
+            Saldo_Pendiente: newCr.saldoPendiente,
+            Fecha_Proxima_Cuota: newCr.fechaProximaCuota,
+            Estado: 'Activo'
+          }
         });
         showToast('Crédito creado');
       }
@@ -1056,15 +1289,22 @@ function jsonResponse(obj) {
       switchTab('creditos');
     }
 
+    function confirmDeleteCredito(id) {
+      const c = getCredito(id);
+      if (!c) return;
+      openConfirmDeleteModal('Eliminar crédito', `${getClientName(c.clienteId)} (${c.id})`, () => deleteCredito(id));
+    }
+
     function deleteCredito(id) {
       db.creditos = db.creditos.filter(c => c.id !== id);
       saveDB();
+      postToSheets({ action: 'delete', sheet: '4_Creditos', id });
       showToast('Crédito eliminado');
       switchTab('creditos');
     }
 
     /*************************************************************************
-     * 8. RENDER: CLIENTES (CON BUSCADOR Y FOTO/EVIDENCIA)
+     * 8. RENDER: CLIENTES (CON BUSCADOR, FOTO/EVIDENCIA Y ELIMINAR)
      *************************************************************************/
     function renderClientes() {
       const q = clientSearchQuery.trim().toLowerCase();
@@ -1082,6 +1322,65 @@ function jsonResponse(obj) {
             <input type="text" value="${clientSearchQuery}" oninput="clientSearchQuery=this.value; switchTab('clientes')"
               placeholder="Buscar por nombre, cédula o teléfono..."
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1976D2]" />
+          </div>
+
+          <div class="space-y-2.5">
+            ${filtered.map(cl => `
+              <div class="w-full bg-white border border-slate-200 rounded-2xl p-3 flex items-center gap-2 shadow-sm hover:border-[#1976D2]/40 transition">
+                <button type="button" onclick="openClienteDetail('${cl.id}')" class="flex-1 min-w-0 flex items-center gap-3 text-left">
+                  <img src="${cl.foto}" onerror="this.src='https://placehold.co/120x120/E3F2FD/1976D2?text=CL'"
+                    class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200" alt="${cl.nombre}" />
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold text-slate-800 truncate">${cl.nombre}</p>
+                    <p class="text-xs text-slate-500">CC: ${cl.cedula} · ${cl.telefono}</p>
+                  </div>
+                </button>
+                <button type="button" onclick="confirmDeleteCliente('${cl.id}')" title="Eliminar cliente"
+                  class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+                <button type="button" onclick="openClienteDetail('${cl.id}')" class="p-1 text-slate-400 shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openClienteDetail(id) {
+      const cl = getCliente(id);
+      if (!cl) return;
+      const related = db.creditos.filter(c => c.clienteId === cl.id);
+      const waPhone = (cl.telefono || '').replace(/\D/g, '');
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-800">Detalle del Cliente</h3>
+            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <div class="flex items-center gap-4">
+            <img src="${cl.foto}" onerror="this.src='https://placehold.co/200x200/E3F2FD/1976D2?text=CL'"
+              class="w-24 h-24 rounded-2xl object-cover border border-slate-200 shadow-sm" alt="${cl.nombre}" />
+            <div class="min-w-0 flex-1">
+              <p class="text-base font-extrabold text-slate-800">${cl.nombre}</p>
+              <p class="text-xs text-slate-500 mt-1">Cédula: ${cl.cedula}</p>
+              <p class="text-xs text-slate-500">Tel: ${cl.telefono}</p>
+              <p class="text-xs text-slate-500 truncate">${cl.direccion}</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <a href="https://wa.me/57${waPhone}" target="_blank" rel="noopener"
+              class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">WhatsApp</a>
+            <button type="button" onclick="openClienteForm('${cl.id}')"
+              class="flex-1 py-2.5 rounded-xl bg-[#1976D2] text-white text-xs font-bold">Editar</button>
+            <button type="button" onclick="confirmDeleteCliente('${cl.id}')"
+              class="px-3.5 py-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold transition">Eliminar</button>
           </div>
 
           <div class="space-y-2.5">
@@ -1216,10 +1515,24 @@ function jsonResponse(obj) {
           cl.telefono = telefono;
           cl.direccion = direccion;
           cl.foto = tempClientPhoto;
+          postToSheets({
+            action: 'update',
+            sheet: '3_Clientes',
+            id: cl.id,
+            data: {
+              ID_Cliente: cl.id,
+              Nombre_Completo: cl.nombre,
+              Cedula: cl.cedula,
+              Telefono: cl.telefono,
+              Direccion: cl.direccion,
+              Foto_Cliente_URL: cl.foto,
+              Estado_Cliente: cl.estado || 'Activo'
+            }
+          });
         }
         showToast('Cliente actualizado');
       } else {
-        db.clientes.unshift({
+        const newCl = {
           id: 'CL-' + Date.now().toString().slice(-4),
           nombre,
           cedula,
@@ -1227,11 +1540,40 @@ function jsonResponse(obj) {
           direccion,
           foto: tempClientPhoto,
           estado: 'Activo'
+        };
+        db.clientes.unshift(newCl);
+        postToSheets({
+          action: 'add',
+          sheet: '3_Clientes',
+          data: {
+            ID_Cliente: newCl.id,
+            Nombre_Completo: newCl.nombre,
+            Cedula: newCl.cedula,
+            Telefono: newCl.telefono,
+            Direccion: newCl.direccion,
+            Foto_Cliente_URL: newCl.foto,
+            Estado_Cliente: 'Activo',
+            Fecha_Registro: new Date().toISOString().slice(0, 10)
+          }
         });
         showToast('Cliente guardado');
       }
       saveDB();
       closeModal();
+      switchTab('clientes');
+    }
+
+    function confirmDeleteCliente(id) {
+      const cl = getCliente(id);
+      if (!cl) return;
+      openConfirmDeleteModal('Eliminar cliente', cl.nombre, () => deleteCliente(id));
+    }
+
+    function deleteCliente(id) {
+      db.clientes = db.clientes.filter(cl => cl.id !== id);
+      saveDB();
+      postToSheets({ action: 'delete', sheet: '3_Clientes', id });
+      showToast('Cliente eliminado');
       switchTab('clientes');
     }
 
@@ -1245,8 +1587,8 @@ function jsonResponse(obj) {
             const cr = getCredito(p.creditoId);
             const clName = cr ? getClientName(cr.clienteId) : p.creditoId;
             return `
-              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between">
-                <div class="min-w-0 pr-2">
+              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
+                <div class="min-w-0 pr-2 flex-1">
                   <p class="text-sm font-bold text-slate-800 truncate">${clName}</p>
                   <p class="text-xs text-slate-500 mt-0.5">${p.fecha} · ${p.metodo}</p>
                   <p class="text-[11px] text-slate-400 mt-0.5">Registrado por: ${p.registradoPor}</p>
@@ -1255,11 +1597,51 @@ function jsonResponse(obj) {
                   <p class="text-sm font-extrabold text-emerald-600">+ ${formatCOP(p.monto)}</p>
                   <p class="text-[10px] text-slate-400">${p.creditoId}</p>
                 </div>
+                <button type="button" onclick="confirmDeletePago('${p.id}')" title="Eliminar pago"
+                  class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
               </div>
             `;
           }).join('')}
         </div>
       `;
+    }
+
+    function confirmDeletePago(id) {
+      const p = db.pagos.find(x => x.id === id);
+      if (!p) return;
+      openConfirmDeleteModal('Eliminar pago', `${formatCOP(p.monto)} (${p.fecha})`, () => deletePago(id));
+    }
+
+    function deletePago(id) {
+      const p = db.pagos.find(x => x.id === id);
+      if (p) {
+        const cr = getCredito(p.creditoId);
+        if (cr) {
+          cr.totalAbonado = Math.max(0, (Number(cr.totalAbonado) || 0) - (Number(p.monto) || 0));
+          cr.saldoPendiente = Math.max(0, cr.totalAPagar - cr.totalAbonado);
+          cr.estado = cr.saldoPendiente <= 0 ? 'Pagado' : 'Activo';
+          postToSheets({
+            action: 'update',
+            sheet: '4_Creditos',
+            id: cr.id,
+            data: {
+              ID_Credito: cr.id,
+              Total_Abonado: cr.totalAbonado,
+              Saldo_Pendiente: cr.saldoPendiente,
+              Estado: cr.estado
+            }
+          });
+        }
+      }
+      db.pagos = db.pagos.filter(x => x.id !== id);
+      saveDB();
+      postToSheets({ action: 'delete', sheet: '5_Pagos', id });
+      showToast('Pago eliminado');
+      switchTab('pagos');
     }
 
     function openPagoForm(preCreditoId = '', preMonto = '') {
@@ -1294,35 +1676,7 @@ function jsonResponse(obj) {
               <option value="Daviplata">Daviplata</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nota / Comprobante</label>
-            <input id="pg-nota" type="text" placeholder="Opcional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-          </div>
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm">Cancelar</button>
-            <button type="submit" class="flex-1 py-3 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar Pago</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function savePago(e) {
-      e.preventDefault();
-      const creditoId = document.getElementById('pg-credito').value;
-      const fecha = document.getElementById('pg-fecha').value;
-      const monto = Number(document.getElementById('pg-monto').value) || 0;
-      const metodo = document.getElementById('pg-metodo').value;
-      const nota = document.getElementById('pg-nota').value.trim();
-
-      const cr = getCredito(creditoId);
-      if (cr) {
-        cr.totalAbonado = (Number(cr.totalAbonado) || 0) + monto;
-        cr.saldoPendiente = Math.max(0, cr.totalAPagar - cr.totalAbonado);
-        cr.fechaUltAbono = fecha + ' ' + new Date().toTimeString().slice(0,5);
-        cr.estado = cr.saldoPendiente <= 0 ? 'Pagado' : 'Activo';
-      }
-
-      db.pagos.unshift({
+      const newPago = {
         id: 'PG-' + Date.now().toString().slice(-4),
         fecha,
         creditoId,
@@ -1330,9 +1684,37 @@ function jsonResponse(obj) {
         metodo,
         registradoPor: currentUser ? currentUser.nombre : 'Sistema',
         nota
-      });
+      };
+      db.pagos.unshift(newPago);
 
       saveDB();
+      postToSheets({
+        action: 'add',
+        sheet: '5_Pagos',
+        data: {
+          ID_Pago: newPago.id,
+          Fecha_De_Pago: newPago.fecha,
+          ID_Credito: newPago.creditoId,
+          Monto_Abonado: newPago.monto,
+          Metodo_De_Pago: newPago.metodo,
+          Registrado_Por: newPago.registradoPor,
+          Comprobante_Nota: newPago.nota
+        }
+      });
+      if (cr) {
+        postToSheets({
+          action: 'update',
+          sheet: '4_Creditos',
+          id: cr.id,
+          data: {
+            ID_Credito: cr.id,
+            Total_Abonado: cr.totalAbonado,
+            Fecha_ult_Abono: cr.fechaUltAbono,
+            Saldo_Pendiente: cr.saldoPendiente,
+            Estado: cr.estado
+          }
+        });
+      }
       closeModal();
       showToast('Pago registrado correctamente');
       switchTab('pagos');
@@ -1397,9 +1779,111 @@ function jsonResponse(obj) {
               </div>
             </div>
             <button type="submit" class="w-full py-3 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar y Sincronizar Indicadores</button>
+            <button type="button" onclick="confirmDeleteBanco()" class="w-full py-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs transition">Restablecer / Eliminar registro bancario</button>
           </form>
         </div>
       `;
+    }
+
+    function confirmDeleteBanco() {
+      openConfirmDeleteModal('Eliminar préstamo bancario', db.banco.entidad || 'Préstamo principal', () => {
+        db.banco = {
+          entidad: 'Banco Principal',
+          capitalInicial: 0,
+          tasaMensual: 0,
+          plazoMeses: 0,
+          valorCuota: 0,
+          fechaInicio: '',
+          abonosCapital: 0,
+          interesesPagados: 0
+        };
+        saveDB();
+        postToSheets({ action: 'delete', sheet: '1_Prestamo_Banco', id: 'PB-001' });
+        showToast('Registro bancario restablecido');
+        switchTab('banco');
+      });
+    }
+
+    function saveBanco(e) {
+      e.preventDefault();
+      db.banco = {
+        entidad: document.getElementById('bk-entidad').value.trim(),
+        capitalInicial: Number(document.getElementById('bk-capital').value) || 0,
+        tasaMensual: Number(document.getElementById('bk-tasa').value) || 0,
+        plazoMeses: Number(document.getElementById('bk-plazo').value) || 0,
+        valorCuota: Number(document.getElementById('bk-cuota').value) || 0,
+        fechaInicio: db.banco.fechaInicio,
+        abonosCapital: Number(document.getElementById('bk-abonos').value) || 0,
+        interesesPagados: Number(document.getElementById('bk-intereses').value) || 0
+      };
+      saveDB();
+      const saldo = Math.max(0, db.banco.capitalInicial - db.banco.abonosCapital);
+      const pct = db.banco.capitalInicial > 0 ? Math.min(100, Math.round((db.banco.abonosCapital / db.banco.capitalInicial) * 100)) : 0;
+      postToSheets({
+        action: 'update',
+        sheet: '1_Prestamo_Banco',
+        id: 'PB-001',
+        data: {
+          ID_Prestamo_Banco: 'PB-001',
+          Entidad_Bancaria: db.banco.entidad,
+          Capital_Inicial: db.banco.capitalInicial,
+          'Tasa_Interes_Mensual_%': db.banco.tasaMensual,
+          Plazo_Meses: db.banco.plazoMeses,
+          Valor_Cuota_Banco: db.banco.valorCuota,
+          Fecha_Inicio: db.banco.fechaInicio,
+          Total_Abonado_Capital: db.banco.abonosCapital,
+          Total_Intereses_Pagados: db.banco.interesesPagados,
+          Saldo_Pendiente_Banco: saldo,
+          'Porcentaje_Pagado_%': pct,
+          Estado: saldo <= 0 ? 'Pagado' : 'Activo'
+        }
+      });
+      showToast('Préstamo bancario actualizado');
+      switchTab('banco');
+    }
+
+    /*************************************************************************
+     * 11. MODAL CONFIGURACIÓN / GOOGLE SHEETS
+     *************************************************************************/
+    function openConfigModal() {
+      const savedUrl = localStorage.getItem(SCRIPT_URL_KEY) || '';
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-800">Conectar Google Sheets</h3>
+            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-slate-700">
+            <p class="font-bold text-[#1976D2] mb-1">Spreadsheet ID:</p>
+            <p class="font-mono break-all">${SPREADSHEET_ID}</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">URL /exec de Google Apps Script</label>
+            <input id="cfg-script-url" type="url" value="${savedUrl}" placeholder="https://script.google.com/macros/s/.../exec"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs" />
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="saveScriptUrl()" class="flex-1 py-2.5 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar URL</button>
+            <button type="button" onclick="syncFromSheets(false)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Sincronizar ahora</button>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-bold text-slate-700">Código Code.gs</p>
+              <button type="button" onclick="copyAppsScript()" class="text-xs font-bold text-[#1976D2] bg-blue-50 px-3 py-1 rounded-lg">Copiar código</button>
+            </div>
+            <pre class="bg-slate-900 text-slate-100 text-[10px] p-3 rounded-xl overflow-x-auto max-h-40">${APPS_SCRIPT_CODE.replace(/</g, '&lt;')}</pre>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveScriptUrl() {
+      const url = document.getElementById('cfg-script-url').value.trim();
+      localStorage.setItem(SCRIPT_URL_KEY, url);
+      updateSyncDot();
+      closeModal();
+      showToast(url ? 'URL de Google Sheets guardada' : 'Modo local activo');
+      if (url) syncFromSheets(false);
     }
 
     function saveBanco(e) {
