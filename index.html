@@ -2,1980 +2,311 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Créditos Omarini" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1976D2" />
   <title>Créditos Omarini</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #f3f6fb;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background-color: #ffffff;
-      position: relative;
-      box-shadow: 0 0 30px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-direction: column;
-    }
-    .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); }
-    .bottom-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .fab-btn {
-      position: fixed;
-      bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
-      right: max(16px, calc((100vw - 480px) / 2 + 16px));
-      z-index: 40;
-      box-shadow: 0 6px 18px rgba(25, 118, 210, 0.4);
-    }
-    .modal-backdrop {
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(2px);
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-in { animation: fadeInUp 0.2s ease-out; }
-  </style>
 </head>
-<body>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <div id="app"></div>
 
-  <!-- CONTENEDOR PRINCIPAL -->
-  <div id="app" class="app-shell">
-
-    <!-- PANTALLA DE LOGIN -->
-    <div id="login-screen" class="min-h-screen flex flex-col justify-center px-6 py-10 bg-gradient-to-b from-[#1976D2] to-[#1565C0]">
-      <div class="bg-white rounded-3xl p-7 shadow-2xl animate-in">
-        <div class="flex flex-col items-center mb-6">
-          <div class="w-16 h-16 rounded-2xl bg-[#1976D2] text-white flex items-center justify-center shadow-lg mb-3">
-            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight">Créditos Omarini</h1>
-          <p class="text-sm text-slate-500 mt-1">Control de cartera y préstamo bancario</p>
-        </div>
-
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">Usuario</label>
-            <input id="login-user" type="text" required placeholder="Ej: admin o socio" autocomplete="username"
-              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1976D2] focus:bg-white transition" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">Contraseña</label>
-            <input id="login-pass" type="password" required placeholder="••••" autocomplete="current-password"
-              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1976D2] focus:bg-white transition" />
-          </div>
-          <div id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></div>
-          <button type="submit"
-            class="w-full py-3.5 rounded-xl bg-[#1976D2] hover:bg-[#1565C0] active:scale-[0.99] text-white font-bold shadow-md transition">
-            Ingresar
-          </button>
-        </form>
-
-        <div class="mt-6 pt-4 border-t border-slate-100 text-center">
-          <p class="text-xs text-slate-500 mb-2">Usuarios de prueba precargados:</p>
-          <div class="flex justify-center gap-2 text-xs">
-            <button type="button" onclick="fillLogin('admin','1234')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1976D2] font-semibold">admin / 1234</button>
-            <button type="button" onclick="fillLogin('socio','1234')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1976D2] font-semibold">socio / 1234</button>
-          </div>
-        </div>
+  <!-- Modal de confirmación global -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900">Confirmar acción</h3>
+      <p id="confirm-message" class="mt-2 text-sm text-slate-600">¿Deseas eliminar este registro?</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="confirm-cancel" type="button" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Cancelar
+        </button>
+        <button id="confirm-ok" type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">
+          Sí, eliminar
+        </button>
       </div>
     </div>
+  </div>
 
-    <!-- APLICACIÓN PRINCIPAL (OCULTA HASTA LOGIN) -->
-    <div id="main-app" class="hidden flex-col min-h-screen">
+  <script>
+    const STORAGE_KEY = 'creditos_omarini_state_v2';
+    const CONFIG_KEY = 'creditos_omarini_api_url';
 
-      <!-- HEADER FIJO -->
-      <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-[#1976D2] text-white flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h1 id="header-title" class="text-base font-bold text-slate-800 truncate leading-tight">Indicadores</h1>
-            <p class="text-[11px] text-slate-500 truncate">Créditos Omarini · <span id="current-user-label" class="font-medium text-[#1976D2]"></span></p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="openConfigModal()" title="Conectar Google Sheets"
-            class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 active:bg-slate-200 transition relative">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span id="sync-dot" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>
-          </button>
-          <button type="button" onclick="logout()" title="Cerrar sesión"
-            class="p-2 rounded-xl text-slate-600 hover:bg-red-50 hover:text-red-600 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
-          </button>
-        </div>
-      </header>
+    const emptyState = () => ({
+      usuarios: [],
+      banco: null,
+      clientes: [],
+      creditos: [],
+      pagos: []
+    });
 
-      <!-- CONTENIDO DINÁMICO -->
-      <main id="tab-content" class="flex-1 safe-bottom overflow-y-auto px-4 pt-4"></main>
+    let state = loadState();
+    let currentUser = null;
+    let currentTab = 'clientes';
+    let apiUrl = localStorage.getItem(CONFIG_KEY) || '';
+    let pendingConfirmAction = null;
 
-      <!-- BOTÓN FLOTANTE (+) -->
-      <button id="fab-button" type="button" onclick="handleFabClick()"
-        class="fab-btn hidden w-14 h-14 rounded-full bg-[#1976D2] hover:bg-[#1565C0] active:scale-95 text-white flex items-center justify-center transition">
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-      </button>
-
-      <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
-      <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-slate-200 z-30">
-    const APPS_SCRIPT_CODE = `// Créditos Omarini - Backend Google Apps Script (API REST Completa)
-const SPREADSHEET_ID = '${SPREADSHEET_ID}';
-
-function doGet(e) {
-  try {
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';
-    if (action === 'getAll' || action === 'all') {
-      const sheets = ['1_Prestamo_Banco','2_Indicadores','3_Clientes','4_Creditos','5_Pagos','6_Usuarios'];
-      const result = {};
-      sheets.forEach(name => {
-        const sh = ss.getSheetByName(name);
-        result[name] = sh ? sheetToJson(sh) : [];
-      });
-      return jsonResponse({ ok: true, data: result });
-    }
-    const sh = ss.getSheetByName(action);
-    return jsonResponse({ ok: !!sh, data: sh ? sheetToJson(sh) : [] });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message });
-  }
-}
-
-function doPost(e) {
-  try {
-    const body = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-    const action = body.action;
-
-    if (action === 'saveAll' && body.data) {
-      Object.keys(body.data).forEach(sheetName => {
-        const sh = ss.getSheetByName(sheetName);
-        if (!sh) return;
-        const rows = body.data[sheetName];
-        if (!Array.isArray(rows)) return;
-        const lastCol = Math.max(1, sh.getLastColumn());
-        const headers = sh.getRange(1, 1, 1, lastCol).getValues()[0];
-        if (sh.getLastRow() > 1) {
-          sh.getRange(2, 1, sh.getLastRow() - 1, lastCol).clearContent();
-        }
-        if (rows.length > 0) {
-          const values = rows.map(obj => headers.map(h => obj[h] !== undefined ? obj[h] : ''));
-          sh.getRange(2, 1, values.length, headers.length).setValues(values);
-        }
-      });
-      return jsonResponse({ ok: true, action: 'saveAll' });
-    }
-
-    const sheet = ss.getSheetByName(body.sheet);
-    if (!sheet) return jsonResponse({ ok: false, error: 'Pestaña no encontrada: ' + body.sheet });
-    const headers = sheet.getRange(1, 1, 1, Math.max(1, sheet.getLastColumn())).getValues()[0];
-    const idField = headers[0];
-
-    if (action === 'add' || action === 'append') {
-      const obj = body.data || body.row || {};
-      const row = headers.map(h => obj[h] !== undefined ? obj[h] : '');
-      sheet.appendRow(row);
-      return jsonResponse({ ok: true, action: 'add' });
-    }
-
-    if (action === 'update') {
-      const obj = body.data || {};
-      const targetId = String(body.id || obj[idField] || '');
-      const values = sheet.getDataRange().getValues();
-      for (let i = 1; i < values.length; i++) {
-        if (String(values[i][0]) === targetId) {
-          const updatedRow = headers.map((h, idx) => obj[h] !== undefined ? obj[h] : values[i][idx]);
-          sheet.getRange(i + 1, 1, 1, headers.length).setValues([updatedRow]);
-          return jsonResponse({ ok: true, action: 'update' });
-        }
-      }
-      // Si no existía, lo agregamos
-      const row = headers.map(h => obj[h] !== undefined ? obj[h] : '');
-      sheet.appendRow(row);
-      return jsonResponse({ ok: true, action: 'add_fallback' });
-    }
-
-    if (action === 'delete') {
-      const targetId = String(body.id || '');
-      const values = sheet.getDataRange().getValues();
-      for (let i = values.length - 1; i >= 1; i--) {
-        if (String(values[i][0]) === targetId) {
-          sheet.deleteRow(i + 1);
-          return jsonResponse({ ok: true, action: 'delete' });
-        }
-      }
-      return jsonResponse({ ok: true, message: 'ID no encontrado para eliminar' });
-    }
-
-    return jsonResponse({ ok: false, error: 'Acción no soportada: ' + action });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: err.message });
-  }
-}
-
-function sheetToJson(sheet) {
-  const values = sheet.getDataRange().getValues();
-  if (values.length < 2) return [];
-  const headers = values[0];
-  return values.slice(1).filter(r => r.some(cell => cell !== '')).map(row => {
-    const obj = {};
-    headers.forEach((h, i) => obj[h] = row[i]);
-    return obj;
-  });
-}
-
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-    /*************************************************************************
-     * 2. DATOS INICIALES PRECARGADOS (BASADOS EN LAS CAPTURAS)
-     *************************************************************************/
-    const DEFAULT_DB = {
-      usuarios: [
-        { id: 'U1', usuario: 'admin', pass: '1234', nombre: 'Administrador', rol: 'Socio Principal' },
-        { id: 'U2', usuario: 'socio', pass: '1234', nombre: 'Socio Omarini', rol: 'Socio' }
-      ],
-      banco: {
-        entidad: 'Banco Principal',
-        capitalInicial: 26500000,
-        tasaMensual: 1.5,
-        plazoMeses: 24,
-        valorCuota: 1323000,
-        fechaInicio: '2025-01-15',
-        abonosCapital: 6500000,
-        interesesPagados: 2150000
-      },
-      clientes: [
-        {
-          id: 'CL-001',
-          nombre: 'Sofía Pérez',
-          cedula: '6543210987',
-          telefono: '555-654-3210',
-          direccion: 'Avenida Ocaso #234',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=SP',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-002',
-          nombre: 'Diego Bohormita',
-          cedula: '1093785555',
-          telefono: '310-555-0102',
-          direccion: 'Calle 10 #15-20',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=DB',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-003',
-          nombre: 'Cesar Comfaoriente',
-          cedula: '1090445123',
-          telefono: '312-555-0144',
-          direccion: 'Av. Libertadores #45',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=CC',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-004',
-          nombre: 'José Celulares',
-          cedula: '88234567',
-          telefono: '315-555-0198',
-          direccion: 'Centro Comercial Local 12',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=JC',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-005',
-          nombre: 'Yeferson Arena',
-          cedula: '1092334987',
-          telefono: '320-555-0177',
-          direccion: 'Barrio La Playa #8-10',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=YA',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-006',
-          nombre: 'Luis Zambrano',
-          cedula: '13456789',
-          telefono: '300-555-0133',
-          direccion: 'Calle 5 #22-14',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=LZ',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-007',
-          nombre: 'Mónica Andrea',
-          cedula: '60445889',
-          telefono: '311-555-0189',
-          direccion: 'Mz B Casa 9',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=MA',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-008',
-          nombre: 'Sandra Constanza Pineda Ortiz',
-          cedula: '60321654',
-          telefono: '314-555-0120',
-          direccion: 'Urbanización El Bosque #18',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=SP',
-          estado: 'Activo'
-        },
-        {
-          id: 'CL-009',
-          nombre: 'Juliet Cuervo',
-          cedula: '1090887654',
-          telefono: '318-555-0166',
-          direccion: 'Calle 18 #3-40',
-          foto: 'https://placehold.co/300x300/E3F2FD/1976D2?text=JC',
-          estado: 'Activo'
-        }
-      ],
-      creditos: [
-        {
-          id: '1093785555',
-          clienteId: 'CL-002',
-          fechaPrestamo: '2022-06-12',
-          valorPrestamo: 7000000,
-          porcentajeInteres: 0,
-          totalCuotasMeses: 14,
-          totalIntereses: 0,
-          interesRecuperado: 0,
-          totalAPagar: 7000000,
-          totalAbonado: 1500000,
-          fechaUltAbono: '2025-10-12 19:05',
-          saldoPendiente: 5500000,
-          fechaProximaCuota: '2026-12-30',
-          valorCuotaSugerida: 500000,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1002',
-          clienteId: 'CL-003',
-          fechaPrestamo: '2025-08-10',
-          valorPrestamo: 1000000,
-          porcentajeInteres: 20,
-          totalCuotasMeses: 6,
-          totalIntereses: 200000,
-          interesRecuperado: 40000,
-          totalAPagar: 1200000,
-          totalAbonado: 400000,
-          fechaUltAbono: '2026-12-01 10:15',
-          saldoPendiente: 800000,
-          fechaProximaCuota: '2027-01-01',
-          valorCuotaSugerida: 200000,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1003',
-          clienteId: 'CL-004',
-          fechaPrestamo: '2025-06-05',
-          valorPrestamo: 1000000,
-          porcentajeInteres: 25,
-          totalCuotasMeses: 5,
-          totalIntereses: 250000,
-          interesRecuperado: 250000,
-          totalAPagar: 1250000,
-          totalAbonado: 1162000,
-          fechaUltAbono: '2026-12-10 14:00',
-          saldoPendiente: 88000,
-          fechaProximaCuota: '2026-12-28',
-          valorCuotaSugerida: 250000,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1004',
-          clienteId: 'CL-005',
-          fechaPrestamo: '2025-07-02',
-          valorPrestamo: 1000000,
-          porcentajeInteres: 20,
-          totalCuotasMeses: 6,
-          totalIntereses: 200000,
-          interesRecuperado: 200000,
-          totalAPagar: 1200000,
-          totalAbonado: 1030000,
-          fechaUltAbono: '2026-12-15 09:30',
-          saldoPendiente: 170000,
-          fechaProximaCuota: '2026-12-29',
-          valorCuotaSugerida: 200000,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1005',
-          clienteId: 'CL-006',
-          fechaPrestamo: '2025-09-14',
-          valorPrestamo: 635000,
-          porcentajeInteres: 20,
-          totalCuotasMeses: 5,
-          totalIntereses: 127000,
-          interesRecuperado: 63500,
-          totalAPagar: 762000,
-          totalAbonado: 427000,
-          fechaUltAbono: '2026-11-30 16:45',
-          saldoPendiente: 335000,
-          fechaProximaCuota: '2027-01-03',
-          valorCuotaSugerida: 152400,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1006',
-          clienteId: 'CL-007',
-          fechaPrestamo: '2025-10-01',
-          valorPrestamo: 200000,
-          porcentajeInteres: 20,
-          totalCuotasMeses: 3,
-          totalIntereses: 40000,
-          interesRecuperado: 20000,
-          totalAPagar: 240000,
-          totalAbonado: 150000,
-          fechaUltAbono: '2026-12-05 11:20',
-          saldoPendiente: 90000,
-          fechaProximaCuota: '2027-01-05',
-          valorCuotaSugerida: 80000,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1007',
-          clienteId: 'CL-008',
-          fechaPrestamo: '2025-04-20',
-          valorPrestamo: 3000000,
-          porcentajeInteres: 20,
-          totalCuotasMeses: 10,
-          totalIntereses: 600000,
-          interesRecuperado: 450000,
-          totalAPagar: 3600000,
-          totalAbonado: 2200000,
-          fechaUltAbono: '2026-12-18 18:10',
-          saldoPendiente: 1400000,
-          fechaProximaCuota: '2027-01-02',
-          valorCuotaSugerida: 360000,
-          estado: 'Activo'
-        },
-        {
-          id: 'CR-1008',
-          clienteId: 'CL-009',
-          fechaPrestamo: '2026-11-25',
-          valorPrestamo: 1400000,
-          porcentajeInteres: 20,
-          totalCuotasMeses: 6,
-          totalIntereses: 280000,
-          interesRecuperado: 0,
-          totalAPagar: 1680000,
-          totalAbonado: 280000,
-          fechaUltAbono: '2026-12-20 12:00',
-          saldoPendiente: 1400000,
-          fechaProximaCuota: '2027-01-04',
-          valorCuotaSugerida: 280000,
-          estado: 'Activo'
-        }
-      ],
-      pagos: [
-        {
-          id: 'PG-001',
-          fecha: '2025-10-12',
-          creditoId: '1093785555',
-          monto: 1500000,
-          metodo: 'Nequi',
-          registradoPor: 'Administrador',
-          nota: 'Abono registrado desde AppSheet'
-        },
-        {
-          id: 'PG-002',
-          fecha: '2026-12-18',
-          creditoId: 'CR-1007',
-          monto: 500000,
-          metodo: 'Transferencia',
-          registradoPor: 'Socio Omarini',
-          nota: 'Cuota mensual'
-        },
-        {
-          id: 'PG-003',
-          fecha: '2026-12-15',
-          creditoId: 'CR-1004',
-          monto: 200000,
-          metodo: 'Efectivo',
-          registradoPor: 'Administrador',
-          nota: 'Abono parcial'
-        }
-      ]
-    };
-
-    /*************************************************************************
-     * 3. ESTADO Y UTILIDADES
-     *************************************************************************/
-    let db = loadDB();
-    let currentUser = loadSession();
-    let currentTab = 'indicadores';
-    let clientSearchQuery = '';
-    let tempClientPhoto = '';
-    let isSyncing = false;
-    let pendingDeleteAction = null;
-
-    function getApiUrl() {
-      return (localStorage.getItem(SCRIPT_URL_KEY) || '').trim();
-    }
-
-    function setSyncState(state) {
-      const dot = document.getElementById('sync-dot');
-      if (!dot) return;
-      const base = 'absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full border-2 border-white ';
-      if (state === 'syncing') {
-        dot.className = base + 'bg-blue-500 animate-pulse';
-      } else if (state === 'synced') {
-        dot.className = base + 'bg-emerald-500';
-      } else if (state === 'error') {
-        dot.className = base + 'bg-red-500';
-      } else {
-        dot.className = base + 'bg-amber-400';
-      }
-    }
-
-    function updateSyncDot() {
-      if (isSyncing) {
-        setSyncState('syncing');
-      } else {
-        setSyncState(getApiUrl() ? 'synced' : 'local');
-      }
-    }
-
-    async function syncFromSheets(silent = false) {
-      const apiUrl = getApiUrl();
-      if (!apiUrl) {
-        updateSyncDot();
-        if (!silent) showToast('Configura primero la URL /exec en el engranaje');
-        return;
-      }
-      isSyncing = true;
-      setSyncState('syncing');
-      try {
-        const res = await fetch(apiUrl + '?action=getAll');
-        const json = await res.json();
-        if (!json || !json.ok || !json.data) {
-          throw new Error((json && json.error) || 'Respuesta inválida de Google Sheets');
-        }
-        const d = json.data;
-
-        if (Array.isArray(d['6_Usuarios']) && d['6_Usuarios'].length > 0) {
-          db.usuarios = d['6_Usuarios'].map(u => ({
-            id: String(u.ID_Usuario || u.id || ''),
-            usuario: String(u.Usuario || u.usuario || ''),
-            pass: String(u.Contrasena_Hash || u.Contrasena || u.pass || ''),
-            nombre: String(u.Nombre_Completo || u.nombre || u.Usuario || ''),
-            rol: String(u.Rol || u.rol || 'Socio')
-          })).filter(u => u.usuario);
-        }
-
-        if (Array.isArray(d['1_Prestamo_Banco']) && d['1_Prestamo_Banco'].length > 0) {
-          const b = d['1_Prestamo_Banco'][0];
-          db.banco = {
-            entidad: String(b.Entidad_Bancaria || 'Banco Principal'),
-            capitalInicial: Number(b.Capital_Inicial) || 0,
-            tasaMensual: Number(b['Tasa_Interes_Mensual_%'] ?? b.Tasa_Interes_Mensual ?? 0) || 0,
-            plazoMeses: Number(b.Plazo_Meses) || 0,
-            valorCuota: Number(b.Valor_Cuota_Banco) || 0,
-            fechaInicio: b.Fecha_Inicio ? String(b.Fecha_Inicio).slice(0, 10) : '',
-            abonosCapital: Number(b.Total_Abonado_Capital) || 0,
-            interesesPagados: Number(b.Total_Intereses_Pagados) || 0
-          };
-        }
-
-        if (Array.isArray(d['3_Clientes']) && d['3_Clientes'].length > 0) {
-          db.clientes = d['3_Clientes'].map(cl => ({
-            id: String(cl.ID_Cliente || ''),
-            nombre: String(cl.Nombre_Completo || ''),
-            cedula: String(cl.Cedula || ''),
-            telefono: String(cl.Telefono || ''),
-            direccion: String(cl.Direccion || ''),
-            foto: cl.Foto_Cliente_URL || 'https://placehold.co/300x300/E3F2FD/1976D2?text=CL',
-            estado: String(cl.Estado_Cliente || 'Activo')
-          })).filter(cl => cl.id);
-        }
-
-        if (Array.isArray(d['4_Creditos']) && d['4_Creditos'].length > 0) {
-          db.creditos = d['4_Creditos'].map(c => {
-            const valorPrestamo = Number(c.Valor_Prestamo) || 0;
-            const totalIntereses = Number(c.Total_Intereses) || 0;
-            const totalAPagar = Number(c.Total_A_Pagar) || (valorPrestamo + totalIntereses);
-            const totalAbonado = Number(c.Total_Abonado) || 0;
-            const totalCuotasMeses = Math.max(1, Number(c.Total_Cuotas_Meses) || 1);
-            return {
-              id: String(c.ID_Credito || ''),
-              clienteId: String(c.ID_Cliente || ''),
-              fechaPrestamo: c.Fecha_De_Prestamo ? String(c.Fecha_De_Prestamo).slice(0, 10) : '',
-              valorPrestamo,
-              porcentajeInteres: c.Porcentaje_Interes !== undefined ? Number(c.Porcentaje_Interes) : 0,
-              totalCuotasMeses,
-              totalIntereses,
-              interesRecuperado: Number(c.Interes_Recuperado) || 0,
-              totalAPagar,
-              totalAbonado,
-              fechaUltAbono: c.Fecha_ult_Abono ? String(c.Fecha_ult_Abono) : '',
-              saldoPendiente: c.Saldo_Pendiente !== undefined ? Number(c.Saldo_Pendiente) : Math.max(0, totalAPagar - totalAbonado),
-              fechaProximaCuota: c.Fecha_Proxima_Cuota ? String(c.Fecha_Proxima_Cuota).slice(0, 10) : '',
-              valorCuotaSugerida: Number(c.Valor_Cuota) || Math.round(totalAPagar / totalCuotasMeses),
-              estado: String(c.Estado || 'Activo')
-            };
-          }).filter(c => c.id);
-        }
-
-        if (Array.isArray(d['5_Pagos']) && d['5_Pagos'].length > 0) {
-          db.pagos = d['5_Pagos'].map(p => ({
-            id: String(p.ID_Pago || ''),
-            fecha: p.Fecha_De_Pago ? String(p.Fecha_De_Pago).slice(0, 10) : '',
-            creditoId: String(p.ID_Credito || ''),
-            monto: Number(p.Monto_Abonado) || 0,
-            metodo: String(p.Metodo_De_Pago || 'Efectivo'),
-            registradoPor: String(p.Registrado_Por || 'Sistema'),
-            nota: String(p.Comprobante_Nota || '')
-          })).filter(p => p.id);
-        }
-
-        saveDB();
-        isSyncing = false;
-        setSyncState('synced');
-        if (currentUser) switchTab(currentTab);
-        if (!silent) showToast('Datos sincronizados con Google Sheets');
-      } catch (err) {
-        isSyncing = false;
-        setSyncState('error');
-        if (!silent) showToast('Error al sincronizar: ' + err.message);
-      }
-    }
-
-    async function postToSheets(payload) {
-      const apiUrl = getApiUrl();
-      if (!apiUrl) return;
-      isSyncing = true;
-      setSyncState('syncing');
-      try {
-        const res = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json();
-        isSyncing = false;
-        if (json && json.ok) {
-          setSyncState('synced');
-        } else {
-          setSyncState('error');
-          showToast('Aviso Sheets: ' + ((json && json.error) || 'No se pudo sincronizar'));
-        }
-      } catch (err) {
-        isSyncing = false;
-        setSyncState('error');
-        showToast('Error de red al guardar en Sheets');
-      }
-    }
-
-    function openConfirmDeleteModal(title, detail, onConfirm) {
-      pendingDeleteAction = onConfirm;
-      openModal(`
-        <div class="p-6 space-y-4 text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-800">${title}</h3>
-            <p class="text-sm text-slate-500 mt-1">¿Estás seguro de eliminar este registro? <span class="font-semibold text-slate-700">${detail}</span>. Esta acción no se puede deshacer.</p>
-          </div>
-          <div class="flex gap-2.5 pt-2">
-            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">Cancelar</button>
-            <button type="button" onclick="executePendingDelete()" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm transition">Sí, eliminar</button>
-          </div>
-        </div>
-      `);
-    }
-
-    function executePendingDelete() {
-      const fn = pendingDeleteAction;
-      pendingDeleteAction = null;
-      closeModal();
-      if (typeof fn === 'function') fn();
-    }
-
-    function loadDB() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
-          return JSON.parse(JSON.stringify(DEFAULT_DB));
+        if (!raw) return emptyState();
+        const parsed = JSON.parse(raw);
+        return { ...emptyState(), ...parsed };
+      } catch {
+        return emptyState();
+      }
+    }
+
+    function saveStateLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function openConfirm({ title, message, onConfirm }) {
+      document.getElementById('confirm-title').textContent = title || 'Confirmar eliminación';
+      document.getElementById('confirm-message').textContent = message || 'Esta acción no se puede deshacer.';
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      pendingConfirmAction = null;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+    document.getElementById('confirm-ok').addEventListener('click', async () => {
+      const fn = pendingConfirmAction;
+      closeConfirm();
+      if (fn) await fn();
+    });
+
+    async function syncFromSheet() {
+      if (!apiUrl) return;
+      try {
+        const res = await fetch(`${apiUrl}?action=getAll`, { method: 'GET' });
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          state = {
+            usuarios: Array.isArray(data.usuarios) ? data.usuarios : [],
+            banco: data.banco || null,
+            clientes: Array.isArray(data.clientes) ? data.clientes : [],
+            creditos: Array.isArray(data.creditos) ? data.creditos : [],
+            pagos: Array.isArray(data.pagos) ? data.pagos : []
+          };
+          saveStateLocal();
+          render();
         }
-        return JSON.parse(raw);
-      } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      } catch (err) {
+        console.warn('Sin conexión con Apps Script, usando caché local:', err);
       }
     }
 
-    function saveDB() {
+    async function pushToSheet(action, payload) {
+      saveStateLocal();
+      if (!apiUrl) return;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      } catch (e) {
-        showToast('No se pudo guardar localmente');
+        await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, payload, state })
+        });
+      } catch (err) {
+        console.warn('No se pudo sincronizar POST:', err);
       }
     }
 
-    function loadSession() {
-      try {
-        const raw = localStorage.getItem(SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+    function escapeAttr(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
-    function formatCOP(value) {
-      const num = Number(value) || 0;
-      const abs = Math.round(Math.abs(num)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      return num < 0 ? `$ -${abs}` : `$ ${abs}`;
-    }
-
-    function getClientName(clienteId) {
-      const c = db.clientes.find(x => x.id === clienteId);
-      return c ? c.nombre : 'Cliente eliminado';
-    }
-
-    function getCliente(clienteId) {
-      return db.clientes.find(x => x.id === clienteId);
-    }
-
-    function getCredito(creditoId) {
-      return db.creditos.find(x => x.id === creditoId);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    function calculateIndicators() {
-      const capitalInicial = Number(db.banco.capitalInicial) || 0;
-      const capitalInvertido = db.creditos.reduce((s, c) => s + (Number(c.valorPrestamo) || 0), 0);
-      const totalPagado = db.creditos.reduce((s, c) => s + (Number(c.totalAbonado) || 0), 0);
-      const interesGanado = db.creditos.reduce((s, c) => s + (Number(c.interesRecuperado) || 0), 0);
-      const saldoPendiente = db.creditos.reduce((s, c) => s + (Number(c.saldoPendiente) || 0), 0);
-      const capitalRecuperado = Math.max(0, totalPagado - interesGanado);
-      const capitalActual = capitalInicial - capitalInvertido + capitalRecuperado;
-      return {
-        capitalInicial,
-        capitalInvertido,
-        totalPagado,
-        interesGanado,
-        saldoPendiente,
-        capitalRecuperado,
-        capitalActual
-      };
-    }
-
-    function updateSyncDot() {
-      const url = localStorage.getItem(SCRIPT_URL_KEY) || '';
-      const dot = document.getElementById('sync-dot');
-      if (dot) {
-        dot.className = 'absolute top-1.5 right-1.5 w-2 h-2 rounded-full ' + (url ? 'bg-emerald-500' : 'bg-amber-400');
-      }
-    }
-
-    /*************************************************************************
-     * 4. LOGIN / LOGOUT
-     *************************************************************************/
-    function fillLogin(u, p) {
-      document.getElementById('login-user').value = u;
-      document.getElementById('login-pass').value = p;
-    }
-
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const u = document.getElementById('login-user').value.trim().toLowerCase();
-      const p = document.getElementById('login-pass').value;
-      const found = db.usuarios.find(x => x.usuario.toLowerCase() === u && x.pass === p);
-      const errEl = document.getElementById('login-error');
-      if (!found) {
-        errEl.textContent = 'Usuario o contraseña incorrectos.';
-        errEl.classList.remove('hidden');
+    function render() {
+      const root = document.getElementById('app');
+      if (!currentUser) {
+        root.innerHTML = renderLogin();
+        bindLogin();
         return;
       }
-      errEl.classList.add('hidden');
-      currentUser = found;
-      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
-      initMainApp();
-    });
-
-    function logout() {
-      currentUser = null;
-      localStorage.removeItem(SESSION_KEY);
-      document.getElementById('main-app').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-      document.getElementById('login-pass').value = '';
+      root.innerHTML = renderShell();
+      bindShell();
     }
 
-    function initMainApp() {
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('main-app').classList.remove('hidden');
-      document.getElementById('main-app').classList.add('flex');
-      document.getElementById('current-user-label').textContent = currentUser.nombre;
-      updateSyncDot();
-      switchTab(currentTab);
-      if (getApiUrl()) syncFromSheets(true);
-    }
-
-    /*************************************************************************
-     * 5. NAVEGACIÓN DE PESTAÑAS
-     *************************************************************************/
-    function switchTab(tab) {
-      currentTab = tab;
-      const titles = {
-        indicadores: 'Indicadores',
-        creditos: 'Créditos',
-        clientes: 'Clientes',
-        pagos: 'Pagos',
-        banco: 'Préstamo Banco'
-      };
-      document.getElementById('header-title').textContent = titles[tab] || 'Créditos Omarini';
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.classList.toggle('text-[#1976D2]', active);
-        btn.classList.toggle('font-bold', active);
-        btn.classList.toggle('text-slate-500', !active);
-      });
-
-      const fab = document.getElementById('fab-button');
-      if (tab === 'creditos' || tab === 'clientes' || tab === 'pagos') {
-        fab.classList.remove('hidden');
-      } else {
-        fab.classList.add('hidden');
-      }
-
-      const content = document.getElementById('tab-content');
-      if (tab === 'indicadores') content.innerHTML = renderIndicadores();
-      if (tab === 'creditos') content.innerHTML = renderCreditos();
-      if (tab === 'clientes') content.innerHTML = renderClientes();
-      if (tab === 'pagos') content.innerHTML = renderPagos();
-      if (tab === 'banco') content.innerHTML = renderBanco();
-    }
-
-    function handleFabClick() {
-      if (currentTab === 'creditos') openCreditoForm();
-      if (currentTab === 'clientes') openClienteForm();
-      if (currentTab === 'pagos') openPagoForm();
-    }
-
-    /*************************************************************************
-     * 6. RENDER: INDICADORES (DASHBOARD + WIDGET + CUOTAS PRÓXIMAS)
-     *************************************************************************/
-    function renderIndicadores() {
-      const ind = calculateIndicators();
-      const bankSaldo = Math.max(0, db.banco.capitalInicial - db.banco.abonosCapital);
-      const bankPct = db.banco.capitalInicial > 0 ? Math.min(100, Math.round((db.banco.abonosCapital / db.banco.capitalInicial) * 100)) : 0;
-
-      const upcoming = db.creditos
-        .filter(c => c.saldoPendiente > 0)
-        .sort((a, b) => (a.fechaProximaCuota || '9999-12-31').localeCompare(b.fechaProximaCuota || '9999-12-31'))
-        .slice(0, 5);
-
+    function renderLogin() {
       return `
-        <div class="space-y-4 animate-in">
-          <!-- WIDGET RESUMEN RÁPIDO -->
-          <div class="rounded-2xl bg-gradient-to-br from-[#1976D2] to-[#1565C0] text-white p-4 shadow-md">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-semibold uppercase tracking-wider text-blue-100">Resumen Rápido</span>
-              <span class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-medium">Meta Banco: ${bankPct}%</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3 mb-3">
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <p class="text-[11px] text-blue-100">Capital Invertido</p>
-                <p class="text-sm font-bold mt-0.5">${formatCOP(ind.capitalInvertido)}</p>
-              </div>
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <p class="text-[11px] text-blue-100">Interés Ganado</p>
-                <p class="text-sm font-bold mt-0.5 text-emerald-200">${formatCOP(ind.interesGanado)}</p>
-              </div>
-              <div class="bg-white/10 rounded-xl p-2.5">
-                <p class="text-[11px] text-blue-100">Capital Recuperado</p>
-                <p class="text-sm font-bold mt-0.5">${formatCOP(ind.capitalRecuperado)}</p>
-              </div>
-              <div class="rounded-xl p-2.5 ${ind.capitalActual < 0 ? 'bg-red-500/85' : 'bg-white/10'}">
-                <p class="text-[11px] text-blue-100">Capital Actual</p>
-                <p class="text-sm font-bold mt-0.5">${formatCOP(ind.capitalActual)}</p>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-blue-100 mb-1">
-                <span>Progreso pago al banco</span>
-                <span>Saldo: ${formatCOP(bankSaldo)}</span>
-              </div>
-              <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
-                <div class="h-full bg-white rounded-full transition-all" style="width:${bankPct}%"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- ALERTA SI CAPITAL ACTUAL ES NEGATIVO -->
-          ${ind.capitalActual < 0 ? `
-            <div class="flex items-start gap-2.5 bg-red-50 border border-red-200 text-red-700 rounded-2xl p-3 text-xs">
-              <svg class="w-5 h-5 shrink-0 mt-0.5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
+        <div class="min-h-screen flex items-center justify-center bg-blue-600 p-4">
+          <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+            <h1 class="text-center text-xl font-bold text-slate-900">Créditos Omarini</h1>
+            <p class="mt-1 text-center text-xs text-slate-500">Acceso sin datos precargados</p>
+            <form id="login-form" class="mt-5 space-y-3">
               <div>
-                <p class="font-bold">Alerta de Capital Actual Negativo</p>
-                <p class="mt-0.5">El total invertido en créditos supera tu capital inicial más el capital recuperado.</p>
-              </div>
-            </div>
-          ` : ''}
-
-          <!-- CUOTAS PRÓXIMAS A VENCER -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-bold text-slate-800">Cuotas próximas a vencer</h2>
-              <span class="text-[11px] text-[#1976D2] font-semibold">Toca para pagar</span>
-            </div>
-            ${upcoming.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">No hay cuotas pendientes.</p>` : `
-              <div class="divide-y divide-slate-100">
-                ${upcoming.map(c => `
-                  <button type="button" onclick="openPagoForm('${c.id}', ${c.valorCuotaSugerida || c.saldoPendiente})"
-                    class="w-full py-2.5 flex items-center justify-between text-left hover:bg-blue-50/60 active:bg-blue-100/60 rounded-xl px-2 transition">
-                    <div class="min-w-0 pr-2">
-                      <p class="text-sm font-semibold text-slate-800 truncate">${getClientName(c.clienteId)}</p>
-                      <p class="text-xs text-slate-500">Vence: ${c.fechaProximaCuota || 'Sin fecha'}</p>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <p class="text-sm font-bold text-[#1976D2]">${formatCOP(c.valorCuotaSugerida || c.saldoPendiente)}</p>
-                      <p class="text-[10px] text-slate-400">Registrar pago →</p>
-                    </div>
-                  </button>
-                `).join('')}
-              </div>
-            `}
-          </div>
-
-          <!-- INDICADORES FORM (ESTILO APPSHEET) -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <h2 class="text-sm font-bold text-slate-800 mb-3">Indicadores Form</h2>
-            <div class="space-y-3">
-              <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Capital Inicial (desde Banco)</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800">${formatCOP(ind.capitalInicial)}</div>
+                <label class="block text-xs font-semibold text-slate-600">Usuario</label>
+                <input id="login-user" type="text" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="admin" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Capital Invertido</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700">${formatCOP(ind.capitalInvertido)}</div>
+                <label class="block text-xs font-semibold text-slate-600">Contraseña</label>
+                <input id="login-pass" type="password" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="••••" />
               </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Total Pagado</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700">${formatCOP(ind.totalPagado)}</div>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Interés Ganado</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-700">${formatCOP(ind.interesGanado)}</div>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Saldo Pendiente</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700">${formatCOP(ind.saldoPendiente)}</div>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Capital Recuperado</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-700">${formatCOP(ind.capitalRecuperado)}</div>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-slate-500 mb-1">Capital Actual</label>
-                <div class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold ${ind.capitalActual < 0 ? 'bg-red-50 border-red-300 text-red-700' : 'bg-blue-50 border-blue-200 text-[#1976D2]'}">${formatCOP(ind.capitalActual)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    /*************************************************************************
-     * 7. RENDER: CRÉDITOS
-     *************************************************************************/
-    function renderCreditos() {
-      return `
-        <div class="space-y-3 animate-in">
-          ${db.creditos.length === 0 ? `<p class="text-sm text-slate-500 text-center py-10">No hay créditos registrados.</p>` : db.creditos.map(c => `
-            <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-slate-800 truncate">${getClientName(c.clienteId)}</p>
-                  <p class="text-xs text-slate-500 mt-0.5">${formatCOP(c.valorPrestamo)} · ${c.totalCuotasMeses || 1} meses · Cuota ${formatCOP(c.valorCuotaSugerida || 0)}</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <p class="text-sm font-bold ${c.saldoPendiente <= 0 ? 'text-emerald-600' : 'text-slate-800'}">${formatCOP(c.saldoPendiente)}</p>
-                  <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full ${c.saldoPendiente <= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-[#1976D2]'}">${c.estado}</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-end gap-1 mt-2.5 pt-2 border-t border-slate-100">
-                <button type="button" onclick="confirmDeleteCredito('${c.id}')" title="Eliminar" class="p-2 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                </button>
-                <button type="button" onclick="openCreditoForm('${c.id}')" title="Editar" class="p-2 rounded-lg text-slate-400 hover:text-[#1976D2] hover:bg-blue-50 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                </button>
-                <button type="button" onclick="openCreditoDetail('${c.id}')" title="Ver detalle" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1976D2] text-xs font-semibold flex items-center gap-1 transition">
-                  <span>Detalle</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function openCreditoDetail(id) {
-      const c = getCredito(id);
-      if (!c) return;
-      const abonos = db.pagos.filter(p => p.creditoId === c.id);
-      openModal(`
-        <div class="p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Detalle de Crédito</h3>
-            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div class="space-y-2.5 text-sm">
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">ID Cliente</span><span class="font-semibold text-slate-800">${getClientName(c.clienteId)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">ID Crédito</span><span class="font-semibold text-slate-800">${c.id}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Fecha de Préstamo</span><span class="font-medium">${c.fechaPrestamo}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Valor Préstamo</span><span class="font-bold">${formatCOP(c.valorPrestamo)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Porcentaje de Interés</span><span class="font-semibold text-[#1976D2]">${c.porcentajeInteres ?? 0}%</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Plazo (Total Cuotas)</span><span class="font-semibold">${c.totalCuotasMeses ?? 1} meses</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Valor de la Cuota</span><span class="font-bold text-[#1976D2]">${formatCOP(c.valorCuotaSugerida || 0)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Total Intereses</span><span class="font-medium">${formatCOP(c.totalIntereses)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Interés Recuperado</span><span class="font-medium text-emerald-700">${formatCOP(c.interesRecuperado)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Total a Pagar</span><span class="font-bold">${formatCOP(c.totalAPagar)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Total Abonado</span><span class="font-bold text-[#1976D2]">${formatCOP(c.totalAbonado)}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Fecha últ. Abono</span><span class="font-medium">${c.fechaUltAbono || 'Sin abonos'}</span></div>
-            <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-slate-500">Saldo Pendiente</span><span class="font-extrabold text-slate-900">${formatCOP(c.saldoPendiente)}</span></div>
-            <div class="flex justify-between py-1.5"><span class="text-slate-500">Estado</span><span class="font-bold text-[#1976D2]">${c.estado}</span></div>
-          </div>
-
-          <div class="pt-2">
-            <div class="flex items-center justify-between mb-2">
-              <h4 class="text-sm font-bold text-slate-800">Abonos realizados (${abonos.length})</h4>
-              <button type="button" onclick="openPagoForm('${c.id}')" class="text-xs font-bold text-[#1976D2] bg-blue-50 px-3 py-1.5 rounded-lg">+ Registrar pago</button>
-            </div>
-            ${abonos.length === 0 ? `<p class="text-xs text-slate-500 py-3 text-center bg-slate-50 rounded-xl">Aún no hay abonos para este crédito.</p>` : `
-              <div class="space-y-2">
-                ${abonos.map(p => `
-                  <div class="bg-slate-50 rounded-xl p-3 flex justify-between items-center text-xs">
-                    <div>
-                      <p class="font-bold text-slate-800">${formatCOP(p.monto)}</p>
-                      <p class="text-slate-500">${p.fecha} · ${p.metodo}</p>
-                    </div>
-                    <span class="text-slate-500 font-medium">${p.registradoPor}</span>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-        </div>
-      `);
-    }
-
-    function openCreditoForm(id = '') {
-      const existing = id ? getCredito(id) : null;
-      const pctInicial = existing
-        ? (existing.porcentajeInteres !== undefined
-            ? existing.porcentajeInteres
-            : (existing.valorPrestamo > 0 ? Math.round((existing.totalIntereses / existing.valorPrestamo) * 1000) / 10 : 0))
-        : 0;
-      const cuotasInicial = existing ? (existing.totalCuotasMeses || 1) : 1;
-      const interesesInicial = existing ? existing.totalIntereses : 0;
-      const totalInicial = existing ? existing.totalAPagar : 0;
-      const valorCuotaInicial = existing ? (existing.valorCuotaSugerida || (cuotasInicial > 0 ? Math.round(totalInicial / cuotasInicial) : 0)) : 0;
-
-      openModal(`
-        <form onsubmit="saveCredito(event, '${id}')" class="p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">${existing ? 'Editar Crédito' : 'Nuevo Crédito'}</h3>
-            <button type="button" onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Cliente</label>
-            <select id="cr-cliente" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm">
-              ${db.clientes.map(cl => `<option value="${cl.id}" ${existing && existing.clienteId === cl.id ? 'selected' : ''}>${cl.nombre}</option>`).join('')}
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha Préstamo</label>
-              <input id="cr-fecha" type="date" required value="${existing ? existing.fechaPrestamo : new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Próxima Cuota</label>
-              <input id="cr-prox" type="date" value="${existing ? (existing.fechaProximaCuota || '') : ''}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Valor Préstamo</label>
-              <input id="cr-valor" type="number" min="1" required oninput="calcularTotalCredito()" value="${existing ? existing.valorPrestamo : ''}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Porcentaje de Interés (%)</label>
-              <input id="cr-porcentaje" type="number" min="0" step="0.1" oninput="calcularTotalCredito()" value="${pctInicial}" placeholder="Ej: 10" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Total de Cuotas (Meses)</label>
-            <input id="cr-meses" type="number" min="1" step="1" required oninput="calcularTotalCredito()" value="${cuotasInicial}" placeholder="Ej: 6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Total Intereses ($)</label>
-              <input id="cr-intereses" type="number" readonly value="${interesesInicial}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-sm font-semibold text-slate-700" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Total a Pagar ($)</label>
-              <input id="cr-total" type="number" readonly value="${totalInicial}" class="w-full px-3 py-2.5 rounded-xl border border-blue-200 bg-blue-50 text-sm font-bold text-[#1976D2]" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Valor de la Cuota (Automático $)</label>
-            <input id="cr-cuota" type="number" readonly value="${valorCuotaInicial}" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-sm font-bold text-emerald-700" />
-          </div>
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm">Cancelar</button>
-            <button type="submit" class="flex-1 py-3 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function calcularTotalCredito() {
-      const valorPrestamo = parseFloat(document.getElementById('cr-valor')?.value) || 0;
-      const porcentaje = parseFloat(document.getElementById('cr-porcentaje')?.value) || 0;
-      const totalCuotasMeses = parseInt(document.getElementById('cr-meses')?.value, 10) || 1;
-      const totalIntereses = Math.round(valorPrestamo * (porcentaje / 100));
-      const totalAPagar = Math.round(valorPrestamo + totalIntereses);
-      const valorCuota = totalCuotasMeses > 0 ? Math.round(totalAPagar / totalCuotasMeses) : 0;
-
-      const intEl = document.getElementById('cr-intereses');
-      const totEl = document.getElementById('cr-total');
-      const cuotaEl = document.getElementById('cr-cuota');
-      if (intEl) intEl.value = totalIntereses;
-      if (totEl) totEl.value = totalAPagar;
-      if (cuotaEl) cuotaEl.value = valorCuota;
-    }
-
-    function saveCredito(e, id) {
-      e.preventDefault();
-      const clienteId = document.getElementById('cr-cliente').value;
-      const fechaPrestamo = document.getElementById('cr-fecha').value;
-      const fechaProximaCuota = document.getElementById('cr-prox').value;
-      const valorPrestamo = Number(document.getElementById('cr-valor').value) || 0;
-      const porcentajeInteres = Number(document.getElementById('cr-porcentaje').value) || 0;
-      const totalCuotasMeses = Math.max(1, parseInt(document.getElementById('cr-meses').value, 10) || 1);
-      const totalIntereses = Math.round(valorPrestamo * (porcentajeInteres / 100));
-      const totalAPagar = valorPrestamo + totalIntereses;
-      const valorCuotaSugerida = Math.round(totalAPagar / totalCuotasMeses);
-
-      if (id) {
-        const c = getCredito(id);
-        if (c) {
-          c.clienteId = clienteId;
-          c.fechaPrestamo = fechaPrestamo;
-          c.fechaProximaCuota = fechaProximaCuota;
-          c.valorPrestamo = valorPrestamo;
-          c.porcentajeInteres = porcentajeInteres;
-          c.totalCuotasMeses = totalCuotasMeses;
-          c.totalIntereses = totalIntereses;
-          c.totalAPagar = totalAPagar;
-          c.valorCuotaSugerida = valorCuotaSugerida;
-          c.saldoPendiente = Math.max(0, totalAPagar - c.totalAbonado);
-          c.estado = c.saldoPendiente <= 0 ? 'Pagado' : 'Activo';
-          postToSheets({
-            action: 'update',
-            sheet: '4_Creditos',
-            id: c.id,
-            data: {
-              ID_Credito: c.id,
-              ID_Cliente: c.clienteId,
-              Fecha_De_Prestamo: c.fechaPrestamo,
-              Valor_Prestamo: c.valorPrestamo,
-              Porcentaje_Interes: c.porcentajeInteres,
-              Total_Cuotas_Meses: c.totalCuotasMeses,
-              Total_Intereses: c.totalIntereses,
-              Interes_Recuperado: c.interesRecuperado,
-              Total_A_Pagar: c.totalAPagar,
-              Valor_Cuota: c.valorCuotaSugerida,
-              Total_Abonado: c.totalAbonado,
-              Fecha_ult_Abono: c.fechaUltAbono,
-              Saldo_Pendiente: c.saldoPendiente,
-              Fecha_Proxima_Cuota: c.fechaProximaCuota,
-              Estado: c.estado
-            }
-          });
-        }
-        showToast('Crédito actualizado');
-      } else {
-        const newId = 'CR-' + Date.now().toString().slice(-4);
-        const newCr = {
-          id: newId,
-          clienteId,
-          fechaPrestamo,
-          valorPrestamo,
-          porcentajeInteres,
-          totalCuotasMeses,
-          totalIntereses,
-          interesRecuperado: 0,
-          totalAPagar,
-          totalAbonado: 0,
-          fechaUltAbono: '',
-          saldoPendiente: totalAPagar,
-          fechaProximaCuota,
-          valorCuotaSugerida,
-          estado: 'Activo'
-        };
-        db.creditos.unshift(newCr);
-        postToSheets({
-          action: 'add',
-          sheet: '4_Creditos',
-          data: {
-            ID_Credito: newCr.id,
-            ID_Cliente: newCr.clienteId,
-            Fecha_De_Prestamo: newCr.fechaPrestamo,
-            Valor_Prestamo: newCr.valorPrestamo,
-            Porcentaje_Interes: newCr.porcentajeInteres,
-            Total_Cuotas_Meses: newCr.totalCuotasMeses,
-            Total_Intereses: newCr.totalIntereses,
-            Interes_Recuperado: 0,
-            Total_A_Pagar: newCr.totalAPagar,
-            Valor_Cuota: newCr.valorCuotaSugerida,
-            Total_Abonado: 0,
-            Fecha_ult_Abono: '',
-            Saldo_Pendiente: newCr.saldoPendiente,
-            Fecha_Proxima_Cuota: newCr.fechaProximaCuota,
-            Estado: 'Activo'
-          }
-        });
-        showToast('Crédito creado');
-      }
-      saveDB();
-      closeModal();
-      switchTab('creditos');
-    }
-
-    function confirmDeleteCredito(id) {
-      const c = getCredito(id);
-      if (!c) return;
-      openConfirmDeleteModal('Eliminar crédito', `${getClientName(c.clienteId)} (${c.id})`, () => deleteCredito(id));
-    }
-
-    function deleteCredito(id) {
-      db.creditos = db.creditos.filter(c => c.id !== id);
-      saveDB();
-      postToSheets({ action: 'delete', sheet: '4_Creditos', id });
-      showToast('Crédito eliminado');
-      switchTab('creditos');
-    }
-
-    /*************************************************************************
-     * 8. RENDER: CLIENTES (CON BUSCADOR, FOTO/EVIDENCIA Y ELIMINAR)
-     *************************************************************************/
-    function renderClientes() {
-      const q = clientSearchQuery.trim().toLowerCase();
-      const filtered = db.clientes.filter(cl =>
-        cl.nombre.toLowerCase().includes(q) ||
-        cl.cedula.toLowerCase().includes(q) ||
-        cl.telefono.toLowerCase().includes(q)
-      );
-      return `
-        <div class="space-y-3 animate-in">
-          <div class="relative">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input type="text" value="${clientSearchQuery}" oninput="clientSearchQuery=this.value; switchTab('clientes')"
-              placeholder="Buscar por nombre, cédula o teléfono..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#1976D2]" />
-          </div>
-
-          <div class="space-y-2.5">
-            ${filtered.map(cl => `
-              <div class="w-full bg-white border border-slate-200 rounded-2xl p-3 flex items-center gap-2 shadow-sm hover:border-[#1976D2]/40 transition">
-                <button type="button" onclick="openClienteDetail('${cl.id}')" class="flex-1 min-w-0 flex items-center gap-3 text-left">
-                  <img src="${cl.foto}" onerror="this.src='https://placehold.co/120x120/E3F2FD/1976D2?text=CL'"
-                    class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200" alt="${cl.nombre}" />
-                  <div class="min-w-0 flex-1">
-                    <p class="text-sm font-bold text-slate-800 truncate">${cl.nombre}</p>
-                    <p class="text-xs text-slate-500">CC: ${cl.cedula} · ${cl.telefono}</p>
-                  </div>
-                </button>
-                <button type="button" onclick="confirmDeleteCliente('${cl.id}')" title="Eliminar cliente"
-                  class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
-                <button type="button" onclick="openClienteDetail('${cl.id}')" class="p-1 text-slate-400 shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function openClienteDetail(id) {
-      const cl = getCliente(id);
-      if (!cl) return;
-      const related = db.creditos.filter(c => c.clienteId === cl.id);
-      const waPhone = (cl.telefono || '').replace(/\D/g, '');
-      openModal(`
-        <div class="p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Detalle del Cliente</h3>
-            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div class="flex items-center gap-4">
-            <img src="${cl.foto}" onerror="this.src='https://placehold.co/200x200/E3F2FD/1976D2?text=CL'"
-              class="w-24 h-24 rounded-2xl object-cover border border-slate-200 shadow-sm" alt="${cl.nombre}" />
-            <div class="min-w-0 flex-1">
-              <p class="text-base font-extrabold text-slate-800">${cl.nombre}</p>
-              <p class="text-xs text-slate-500 mt-1">Cédula: ${cl.cedula}</p>
-              <p class="text-xs text-slate-500">Tel: ${cl.telefono}</p>
-              <p class="text-xs text-slate-500 truncate">${cl.direccion}</p>
-            </div>
-          </div>
-          <div class="flex gap-2">
-            <a href="https://wa.me/57${waPhone}" target="_blank" rel="noopener"
-              class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">WhatsApp</a>
-            <button type="button" onclick="openClienteForm('${cl.id}')"
-              class="flex-1 py-2.5 rounded-xl bg-[#1976D2] text-white text-xs font-bold">Editar</button>
-            <button type="button" onclick="confirmDeleteCliente('${cl.id}')"
-              class="px-3.5 py-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold transition">Eliminar</button>
-          </div>
-
-          <div class="space-y-2.5">
-            ${filtered.map(cl => `
-              <button type="button" onclick="openClienteDetail('${cl.id}')"
-                class="w-full bg-white border border-slate-200 rounded-2xl p-3 flex items-center gap-3 text-left shadow-sm hover:border-[#1976D2]/40 transition">
-                <img src="${cl.foto}" onerror="this.src='https://placehold.co/120x120/E3F2FD/1976D2?text=CL'"
-                  class="w-12 h-12 rounded-xl object-cover shrink-0 border border-slate-200" alt="${cl.nombre}" />
-                <div class="min-w-0 flex-1">
-                  <p class="text-sm font-bold text-slate-800 truncate">${cl.nombre}</p>
-                  <p class="text-xs text-slate-500">CC: ${cl.cedula} · ${cl.telefono}</p>
-                </div>
-                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
+              <p id="login-error" class="hidden text-xs text-red-600"></p>
+              <button type="submit" class="w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                Ingresar
               </button>
-            `).join('')}
+            </form>
+            <div class="mt-4 border-t pt-3">
+              <label class="block text-[11px] font-medium text-slate-500">URL Apps Script (/exec)</label>
+              <div class="mt-1 flex gap-1.5">
+                <input id="login-api" type="url" value="${escapeAttr(apiUrl)}" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" placeholder="https://script.google.com/macros/s/.../exec" />
+                <button id="save-api-login" type="button" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-white">Guardar</button>
+              </div>
+            </div>
           </div>
         </div>
       `;
     }
 
-    function openClienteDetail(id) {
-      const cl = getCliente(id);
-      if (!cl) return;
-      const related = db.creditos.filter(c => c.clienteId === cl.id);
-      const waPhone = (cl.telefono || '').replace(/\D/g, '');
-      openModal(`
-        <div class="p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Detalle del Cliente</h3>
-            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div class="flex items-center gap-4">
-            <img src="${cl.foto}" onerror="this.src='https://placehold.co/200x200/E3F2FD/1976D2?text=CL'"
-              class="w-24 h-24 rounded-2xl object-cover border border-slate-200 shadow-sm" alt="${cl.nombre}" />
-            <div class="min-w-0 flex-1">
-              <p class="text-base font-extrabold text-slate-800">${cl.nombre}</p>
-              <p class="text-xs text-slate-500 mt-1">Cédula: ${cl.cedula}</p>
-              <p class="text-xs text-slate-500">Tel: ${cl.telefono}</p>
-              <p class="text-xs text-slate-500 truncate">${cl.direccion}</p>
-            </div>
-          </div>
-          <div class="flex gap-2">
-            <a href="https://wa.me/57${waPhone}" target="_blank" rel="noopener"
-              class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold text-center">WhatsApp</a>
-            <button type="button" onclick="openClienteForm('${cl.id}')"
-              class="flex-1 py-2.5 rounded-xl bg-[#1976D2] text-white text-xs font-bold">Editar</button>
-          </div>
-          <div class="pt-2 border-t border-slate-100">
-            <h4 class="text-sm font-bold text-slate-800 mb-2">Créditos relacionados (${related.length})</h4>
-            ${related.length === 0 ? `<p class="text-xs text-slate-500 text-center py-3 bg-slate-50 rounded-xl">Sin créditos asociados.</p>` : related.map(c => `
-              <div class="bg-slate-50 rounded-xl p-3 mb-2 flex justify-between items-center text-xs">
-                <div>
-                  <p class="font-bold text-slate-800">${c.id}</p>
-                  <p class="text-slate-500">Préstamo: ${formatCOP(c.valorPrestamo)}</p>
-                </div>
-                <p class="font-bold text-[#1976D2]">Saldo: ${formatCOP(c.saldoPendiente)}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `);
-    }
-
-    function openClienteForm(id = '') {
-      const existing = id ? getCliente(id) : null;
-      tempClientPhoto = existing ? existing.foto : 'https://placehold.co/300x300/E3F2FD/1976D2?text=FOTO';
-      openModal(`
-        <form onsubmit="saveCliente(event, '${id}')" class="p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">${existing ? 'Editar Cliente' : 'Nuevo Cliente'}</h3>
-            <button type="button" onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div class="flex flex-col items-center gap-2">
-            <img id="cl-photo-preview" src="${tempClientPhoto}" class="w-24 h-24 rounded-2xl object-cover border border-slate-200" alt="Vista previa" />
-            <label class="px-4 py-2 rounded-xl bg-blue-50 text-[#1976D2] text-xs font-bold cursor-pointer">
-              Tomar foto / Subir evidencia
-              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleClientPhotoChange(event)" />
-            </label>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre Completo</label>
-            <input id="cl-nombre" type="text" required value="${existing ? existing.nombre : ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Cédula</label>
-              <input id="cl-cedula" type="text" required value="${existing ? existing.cedula : ''}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Teléfono</label>
-              <input id="cl-telefono" type="tel" required value="${existing ? existing.telefono : ''}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Dirección</label>
-            <input id="cl-direccion" type="text" value="${existing ? existing.direccion : ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-          </div>
-          <div class="flex gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm">Cancelar</button>
-            <button type="submit" class="flex-1 py-3 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function handleClientPhotoChange(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        tempClientPhoto = evt.target.result;
-        const img = document.getElementById('cl-photo-preview');
-        if (img) img.src = tempClientPhoto;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveCliente(e, id) {
-      e.preventDefault();
-      const nombre = document.getElementById('cl-nombre').value.trim();
-      const cedula = document.getElementById('cl-cedula').value.trim();
-      const telefono = document.getElementById('cl-telefono').value.trim();
-      const direccion = document.getElementById('cl-direccion').value.trim();
-
-      if (id) {
-        const cl = getCliente(id);
-        if (cl) {
-          cl.nombre = nombre;
-          cl.cedula = cedula;
-          cl.telefono = telefono;
-          cl.direccion = direccion;
-          cl.foto = tempClientPhoto;
-          postToSheets({
-            action: 'update',
-            sheet: '3_Clientes',
-            id: cl.id,
-            data: {
-              ID_Cliente: cl.id,
-              Nombre_Completo: cl.nombre,
-              Cedula: cl.cedula,
-              Telefono: cl.telefono,
-              Direccion: cl.direccion,
-              Foto_Cliente_URL: cl.foto,
-              Estado_Cliente: cl.estado || 'Activo'
-            }
-          });
-        }
-        showToast('Cliente actualizado');
-      } else {
-        const newCl = {
-          id: 'CL-' + Date.now().toString().slice(-4),
-          nombre,
-          cedula,
-          telefono,
-          direccion,
-          foto: tempClientPhoto,
-          estado: 'Activo'
-        };
-        db.clientes.unshift(newCl);
-        postToSheets({
-          action: 'add',
-          sheet: '3_Clientes',
-          data: {
-            ID_Cliente: newCl.id,
-            Nombre_Completo: newCl.nombre,
-            Cedula: newCl.cedula,
-            Telefono: newCl.telefono,
-            Direccion: newCl.direccion,
-            Foto_Cliente_URL: newCl.foto,
-            Estado_Cliente: 'Activo',
-            Fecha_Registro: new Date().toISOString().slice(0, 10)
-          }
-        });
-        showToast('Cliente guardado');
-      }
-      saveDB();
-      closeModal();
-      switchTab('clientes');
-    }
-
-    function confirmDeleteCliente(id) {
-      const cl = getCliente(id);
-      if (!cl) return;
-      openConfirmDeleteModal('Eliminar cliente', cl.nombre, () => deleteCliente(id));
-    }
-
-    function deleteCliente(id) {
-      db.clientes = db.clientes.filter(cl => cl.id !== id);
-      saveDB();
-      postToSheets({ action: 'delete', sheet: '3_Clientes', id });
-      showToast('Cliente eliminado');
-      switchTab('clientes');
-    }
-
-    /*************************************************************************
-     * 9. RENDER: PAGOS
-     *************************************************************************/
-    function renderPagos() {
-      return `
-        <div class="space-y-3 animate-in">
-          ${db.pagos.length === 0 ? `<p class="text-sm text-slate-500 text-center py-10">No hay pagos registrados.</p>` : db.pagos.map(p => {
-            const cr = getCredito(p.creditoId);
-            const clName = cr ? getClientName(cr.clienteId) : p.creditoId;
-            return `
-              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
-                <div class="min-w-0 pr-2 flex-1">
-                  <p class="text-sm font-bold text-slate-800 truncate">${clName}</p>
-                  <p class="text-xs text-slate-500 mt-0.5">${p.fecha} · ${p.metodo}</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5">Registrado por: ${p.registradoPor}</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <p class="text-sm font-extrabold text-emerald-600">+ ${formatCOP(p.monto)}</p>
-                  <p class="text-[10px] text-slate-400">${p.creditoId}</p>
-                </div>
-                <button type="button" onclick="confirmDeletePago('${p.id}')" title="Eliminar pago"
-                  class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function confirmDeletePago(id) {
-      const p = db.pagos.find(x => x.id === id);
-      if (!p) return;
-      openConfirmDeleteModal('Eliminar pago', `${formatCOP(p.monto)} (${p.fecha})`, () => deletePago(id));
-    }
-
-    function deletePago(id) {
-      const p = db.pagos.find(x => x.id === id);
-      if (p) {
-        const cr = getCredito(p.creditoId);
-        if (cr) {
-          cr.totalAbonado = Math.max(0, (Number(cr.totalAbonado) || 0) - (Number(p.monto) || 0));
-          cr.saldoPendiente = Math.max(0, cr.totalAPagar - cr.totalAbonado);
-          cr.estado = cr.saldoPendiente <= 0 ? 'Pagado' : 'Activo';
-          postToSheets({
-            action: 'update',
-            sheet: '4_Creditos',
-            id: cr.id,
-            data: {
-              ID_Credito: cr.id,
-              Total_Abonado: cr.totalAbonado,
-              Saldo_Pendiente: cr.saldoPendiente,
-              Estado: cr.estado
-            }
-          });
-        }
-      }
-      db.pagos = db.pagos.filter(x => x.id !== id);
-      saveDB();
-      postToSheets({ action: 'delete', sheet: '5_Pagos', id });
-      showToast('Pago eliminado');
-      switchTab('pagos');
-    }
-
-    function openPagoForm(preCreditoId = '', preMonto = '') {
-      openModal(`
-        <form onsubmit="savePago(event)" class="p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Registrar Pago</h3>
-            <button type="button" onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Crédito / Cliente</label>
-            <select id="pg-credito" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm">
-              ${db.creditos.map(c => `<option value="${c.id}" ${preCreditoId === c.id ? 'selected' : ''}>${getClientName(c.clienteId)} — Saldo ${formatCOP(c.saldoPendiente)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha de Pago</label>
-              <input id="pg-fecha" type="date" required value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Monto Abonado</label>
-              <input id="pg-monto" type="number" min="1" required value="${preMonto || ''}" placeholder="Ej: 200000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Método de Pago</label>
-            <select id="pg-metodo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm">
-              <option value="Nequi">Nequi</option>
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
-              <option value="Daviplata">Daviplata</option>
-            </select>
-          </div>
-      const newPago = {
-        id: 'PG-' + Date.now().toString().slice(-4),
-        fecha,
-        creditoId,
-        monto,
-        metodo,
-        registradoPor: currentUser ? currentUser.nombre : 'Sistema',
-        nota
-      };
-      db.pagos.unshift(newPago);
-
-      saveDB();
-      postToSheets({
-        action: 'add',
-        sheet: '5_Pagos',
-        data: {
-          ID_Pago: newPago.id,
-          Fecha_De_Pago: newPago.fecha,
-          ID_Credito: newPago.creditoId,
-          Monto_Abonado: newPago.monto,
-          Metodo_De_Pago: newPago.metodo,
-          Registrado_Por: newPago.registradoPor,
-          Comprobante_Nota: newPago.nota
-        }
+    function bindLogin() {
+      document.getElementById('save-api-login').addEventListener('click', async () => {
+        apiUrl = document.getElementById('login-api').value.trim();
+        localStorage.setItem(CONFIG_KEY, apiUrl);
+        await syncFromSheet();
       });
-      if (cr) {
-        postToSheets({
-          action: 'update',
-          sheet: '4_Creditos',
-          id: cr.id,
-          data: {
-            ID_Credito: cr.id,
-            Total_Abonado: cr.totalAbonado,
-            Fecha_ult_Abono: cr.fechaUltAbono,
-            Saldo_Pendiente: cr.saldoPendiente,
-            Estado: cr.estado
-          }
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('login-user').value.trim();
+        const p = document.getElementById('login-pass').value;
+        const errEl = document.getElementById('login-error');
+
+        const found = state.usuarios.find(
+          (x) => String(x.usuario) === u && String(x.contraseña ?? x.password ?? '') === p
+        );
+
+        if (found) {
+          currentUser = found;
+          render();
+          return;
+        }
+
+        // Respaldo único si aún no hay usuarios cargados desde Google Sheets
+        if (state.usuarios.length === 0 && u === 'admin' && p === '1234') {
+          currentUser = { usuario: 'admin', nombre: 'Configuración inicial' };
+          render();
+          return;
+        }
+
+        errEl.textContent = 'Usuario o contraseña incorrectos.';
+        errEl.classList.remove('hidden');
+      });
+    }
+
+    function renderShell() {
+      return `
+        <header class="sticky top-0 z-20 flex items-center justify-between bg-white px-4 py-3 shadow-sm">
+          <div>
+            <div class="text-sm font-bold text-slate-900">Créditos Omarini</div>
+            <div class="text-xs text-slate-500">${escapeAttr(currentUser.nombre || currentUser.usuario)} · ${apiUrl ? 'API conectada' : 'Solo local'}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-sync" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium hover:bg-slate-200">Sincronizar</button>
+            <button id="btn-logout" type="button" class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-100">Salir</button>
+          </div>
+        </header>
+
+        <nav class="flex gap-1 overflow-x-auto bg-white px-4 pb-2 border-b">
+          ${['clientes', 'creditos', 'pagos', 'banco'].map((tab) => `
+            <button data-tab="${tab}" class="tab-btn rounded-lg px-3 py-1.5 text-xs font-semibold capitalize ${currentTab === tab ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">
+              ${tab}
+            </button>
+          `).join('')}
+        </nav>
+
+        <main class="mx-auto max-w-3xl p-4">
+          ${renderTabContent()}
+        </main>
+      `;
+    }
+
+    function renderTabContent() {
+      if (currentTab === 'clientes') {
+        return `
+          <div class="space-y-4">
+            <form id="client-form" class="grid grid-cols-1 gap-2 rounded-xl bg-white p-4 shadow-sm sm:grid-cols-3">
+              <input id="cl-nombre" required placeholder="Nombre completo" class="rounded-lg border px-3 py-2 text-sm" />
+              <input id="cl-cedula" required placeholder="Cédula" class="rounded-lg border px-3 py-2 text-sm" />
+              <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Agregar cliente</button>
+            </form>
+            <div class="space-y-2">
+              ${state.clientes.map((c) => `
+                <div class="flex items-center justify-between rounded-xl bg-white p-3 shadow-sm">
+                  <div>
+                    <div class="text-sm font-semibold">${escapeAttr(c.nombre)}</div>
+                    <div class="text-xs text-slate-500">CC: ${escapeAttr(c.cedula)}</div>
+                  </div>
+                  <button data-del-client="${escapeAttr(c.id)}" class="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100">
+                    Eliminar
+                  </button>
+                </div>
+              `).join('') || '<p class="text-center text-sm text-slate-500 py-8">Sin clientes registrados.</p>'}
+            </div>
+          </div>
+        `;
+      }
+      return `<div class="rounded-xl bg-white p-4 text-sm text-slate-600 shadow-sm">Sección <strong>${currentTab}</strong> lista para conectar con tu hoja.</div>`;
+    }
+
+    function bindShell() {
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        currentUser = null;
+        render();
+      });
+
+      document.getElementById('btn-sync').addEventListener('click', syncFromSheet);
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      const clientForm = document.getElementById('client-form');
+      if (clientForm) {
+        clientForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('cl-nombre').value.trim();
+          const cedula = document.getElementById('cl-cedula').value.trim();
+          const nuevo = { id: 'CL-' + Date.now(), nombre, cedula };
+          state.clientes.unshift(nuevo);
+          render();
+          await pushToSheet('addClient', nuevo);
+        });
+
+        document.querySelectorAll('[data-del-client]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delClient;
+            const cliente = state.clientes.find((c) => String(c.id) === String(id));
+            openConfirm({
+              title: 'Eliminar cliente',
+              message: `¿Seguro que deseas eliminar a ${cliente?.nombre || 'este cliente'}?`,
+              onConfirm: async () => {
+                state.clientes = state.clientes.filter((c) => String(c.id) !== String(id));
+                render();
+                await pushToSheet('deleteClient', { id });
+              }
+            });
+          });
         });
       }
-      closeModal();
-      showToast('Pago registrado correctamente');
-      switchTab('pagos');
     }
 
-    /*************************************************************************
-     * 10. RENDER: BANCO (PRÉSTAMO BANCARIO)
-     *************************************************************************/
-    function renderBanco() {
-      const b = db.banco;
-      const saldo = Math.max(0, b.capitalInicial - b.abonosCapital);
-      const pct = b.capitalInicial > 0 ? Math.min(100, Math.round((b.abonosCapital / b.capitalInicial) * 100)) : 0;
-
-      return `
-        <div class="space-y-4 animate-in">
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-            <div class="flex justify-between items-center mb-2">
-              <h2 class="text-sm font-bold text-slate-800">${b.entidad}</h2>
-              <span class="text-xs font-bold text-[#1976D2] bg-blue-50 px-2.5 py-0.5 rounded-full">${pct}% pagado</span>
-            </div>
-            <p class="text-xs text-slate-500">Saldo Pendiente del Banco</p>
-            <p class="text-2xl font-extrabold text-slate-900 mt-0.5">${formatCOP(saldo)}</p>
-            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mt-3">
-              <div class="h-full bg-[#1976D2] rounded-full transition-all" style="width:${pct}%"></div>
-            </div>
-          </div>
-
-          <form onsubmit="saveBanco(event)" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-            <h3 class="text-sm font-bold text-slate-800">Datos del Préstamo Bancario</h3>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Entidad Bancaria</label>
-              <input id="bk-entidad" type="text" required value="${b.entidad}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Capital Inicial</label>
-                <input id="bk-capital" type="number" required value="${b.capitalInicial}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Tasa Mensual (%)</label>
-                <input id="bk-tasa" type="number" step="0.1" value="${b.tasaMensual}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Plazo (meses)</label>
-                <input id="bk-plazo" type="number" value="${b.plazoMeses}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Valor Cuota</label>
-                <input id="bk-cuota" type="number" value="${b.valorCuota}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Abonos a Capital</label>
-                <input id="bk-abonos" type="number" value="${b.abonosCapital}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Intereses Pagados</label>
-                <input id="bk-intereses" type="number" value="${b.interesesPagados}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm" />
-              </div>
-            </div>
-            <button type="submit" class="w-full py-3 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar y Sincronizar Indicadores</button>
-            <button type="button" onclick="confirmDeleteBanco()" class="w-full py-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 font-bold text-xs transition">Restablecer / Eliminar registro bancario</button>
-          </form>
-        </div>
-      `;
-    }
-
-    function confirmDeleteBanco() {
-      openConfirmDeleteModal('Eliminar préstamo bancario', db.banco.entidad || 'Préstamo principal', () => {
-        db.banco = {
-          entidad: 'Banco Principal',
-          capitalInicial: 0,
-          tasaMensual: 0,
-          plazoMeses: 0,
-          valorCuota: 0,
-          fechaInicio: '',
-          abonosCapital: 0,
-          interesesPagados: 0
-        };
-        saveDB();
-        postToSheets({ action: 'delete', sheet: '1_Prestamo_Banco', id: 'PB-001' });
-        showToast('Registro bancario restablecido');
-        switchTab('banco');
-      });
-    }
-
-    function saveBanco(e) {
-      e.preventDefault();
-      db.banco = {
-        entidad: document.getElementById('bk-entidad').value.trim(),
-        capitalInicial: Number(document.getElementById('bk-capital').value) || 0,
-        tasaMensual: Number(document.getElementById('bk-tasa').value) || 0,
-        plazoMeses: Number(document.getElementById('bk-plazo').value) || 0,
-        valorCuota: Number(document.getElementById('bk-cuota').value) || 0,
-        fechaInicio: db.banco.fechaInicio,
-        abonosCapital: Number(document.getElementById('bk-abonos').value) || 0,
-        interesesPagados: Number(document.getElementById('bk-intereses').value) || 0
-      };
-      saveDB();
-      const saldo = Math.max(0, db.banco.capitalInicial - db.banco.abonosCapital);
-      const pct = db.banco.capitalInicial > 0 ? Math.min(100, Math.round((db.banco.abonosCapital / db.banco.capitalInicial) * 100)) : 0;
-      postToSheets({
-        action: 'update',
-        sheet: '1_Prestamo_Banco',
-        id: 'PB-001',
-        data: {
-          ID_Prestamo_Banco: 'PB-001',
-          Entidad_Bancaria: db.banco.entidad,
-          Capital_Inicial: db.banco.capitalInicial,
-          'Tasa_Interes_Mensual_%': db.banco.tasaMensual,
-          Plazo_Meses: db.banco.plazoMeses,
-          Valor_Cuota_Banco: db.banco.valorCuota,
-          Fecha_Inicio: db.banco.fechaInicio,
-          Total_Abonado_Capital: db.banco.abonosCapital,
-          Total_Intereses_Pagados: db.banco.interesesPagados,
-          Saldo_Pendiente_Banco: saldo,
-          'Porcentaje_Pagado_%': pct,
-          Estado: saldo <= 0 ? 'Pagado' : 'Activo'
-        }
-      });
-      showToast('Préstamo bancario actualizado');
-      switchTab('banco');
-    }
-
-    /*************************************************************************
-     * 11. MODAL CONFIGURACIÓN / GOOGLE SHEETS
-     *************************************************************************/
-    function openConfigModal() {
-      const savedUrl = localStorage.getItem(SCRIPT_URL_KEY) || '';
-      openModal(`
-        <div class="p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Conectar Google Sheets</h3>
-            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-slate-700">
-            <p class="font-bold text-[#1976D2] mb-1">Spreadsheet ID:</p>
-            <p class="font-mono break-all">${SPREADSHEET_ID}</p>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">URL /exec de Google Apps Script</label>
-            <input id="cfg-script-url" type="url" value="${savedUrl}" placeholder="https://script.google.com/macros/s/.../exec"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs" />
-          </div>
-          <div class="flex gap-2">
-            <button type="button" onclick="saveScriptUrl()" class="flex-1 py-2.5 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar URL</button>
-            <button type="button" onclick="syncFromSheets(false)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Sincronizar ahora</button>
-          </div>
-          <div class="pt-2 border-t border-slate-100">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-bold text-slate-700">Código Code.gs</p>
-              <button type="button" onclick="copyAppsScript()" class="text-xs font-bold text-[#1976D2] bg-blue-50 px-3 py-1 rounded-lg">Copiar código</button>
-            </div>
-            <pre class="bg-slate-900 text-slate-100 text-[10px] p-3 rounded-xl overflow-x-auto max-h-40">${APPS_SCRIPT_CODE.replace(/</g, '&lt;')}</pre>
-          </div>
-        </div>
-      `);
-    }
-
-    function saveScriptUrl() {
-      const url = document.getElementById('cfg-script-url').value.trim();
-      localStorage.setItem(SCRIPT_URL_KEY, url);
-      updateSyncDot();
-      closeModal();
-      showToast(url ? 'URL de Google Sheets guardada' : 'Modo local activo');
-      if (url) syncFromSheets(false);
-    }
-
-    function saveBanco(e) {
-      e.preventDefault();
-      db.banco = {
-        entidad: document.getElementById('bk-entidad').value.trim(),
-        capitalInicial: Number(document.getElementById('bk-capital').value) || 0,
-        tasaMensual: Number(document.getElementById('bk-tasa').value) || 0,
-        plazoMeses: Number(document.getElementById('bk-plazo').value) || 0,
-        valorCuota: Number(document.getElementById('bk-cuota').value) || 0,
-        fechaInicio: db.banco.fechaInicio,
-        abonosCapital: Number(document.getElementById('bk-abonos').value) || 0,
-        interesesPagados: Number(document.getElementById('bk-intereses').value) || 0
-      };
-      saveDB();
-      showToast('Préstamo bancario actualizado');
-      switchTab('banco');
-    }
-
-    /*************************************************************************
-     * 11. MODAL CONFIGURACIÓN / GOOGLE SHEETS
-     *************************************************************************/
-    function openConfigModal() {
-      const savedUrl = localStorage.getItem(SCRIPT_URL_KEY) || '';
-      openModal(`
-        <div class="p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-bold text-slate-800">Conectar Google Sheets</h3>
-            <button onclick="closeModal()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">✕</button>
-          </div>
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-slate-700">
-            <p class="font-bold text-[#1976D2] mb-1">Spreadsheet ID:</p>
-            <p class="font-mono break-all">${SPREADSHEET_ID}</p>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">URL /exec de Google Apps Script</label>
-            <input id="cfg-script-url" type="url" value="${savedUrl}" placeholder="https://script.google.com/macros/s/.../exec"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs" />
-          </div>
-          <button type="button" onclick="saveScriptUrl()" class="w-full py-2.5 rounded-xl bg-[#1976D2] text-white font-bold text-sm">Guardar URL</button>
-          <div class="pt-2 border-t border-slate-100">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-bold text-slate-700">Código Code.gs</p>
-              <button type="button" onclick="copyAppsScript()" class="text-xs font-bold text-[#1976D2] bg-blue-50 px-3 py-1 rounded-lg">Copiar código</button>
-            </div>
-            <pre class="bg-slate-900 text-slate-100 text-[10px] p-3 rounded-xl overflow-x-auto max-h-40">${APPS_SCRIPT_CODE.replace(/</g, '&lt;')}</pre>
-          </div>
-        </div>
-      `);
-    }
-
-    function saveScriptUrl() {
-      const url = document.getElementById('cfg-script-url').value.trim();
-      localStorage.setItem(SCRIPT_URL_KEY, url);
-      updateSyncDot();
-      closeModal();
-      showToast(url ? 'URL de Google Sheets guardada' : 'Modo local activo');
-    }
-
-    function copyAppsScript() {
-      const ta = document.createElement('textarea');
-      ta.value = APPS_SCRIPT_CODE;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Código Code.gs copiado');
-      } catch (e) {
-        showToast('No se pudo copiar');
-      }
-      document.body.removeChild(ta);
-    }
-
-    /*************************************************************************
-     * 12. CONTROL DE MODALES E INICIO
-     *************************************************************************/
-    function openModal(html) {
-      document.getElementById('modal-panel').innerHTML = html;
-      document.getElementById('modal-container').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('modal-container').classList.add('hidden');
-    }
-
-    document.getElementById('modal-container').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-container') closeModal();
-    });
-
-    if (currentUser) {
-      initMainApp();
-    }
+    (async function init() {
+      render();
+      await syncFromSheet();
+    })();
   </script>
 </body>
 </html>
